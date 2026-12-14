@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#12161c" />
-  <title>CashBox v24</title>
+  <title>CashBox v25</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -197,7 +197,6 @@
       border: 1.5px solid #0f172a;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 2px 6px rgba(15, 23, 42, 0.25);
     }
-
     .day-step-prev:active {
       background: #0f172a;
       transform: translateY(1px);
@@ -209,7 +208,6 @@
       border: 1.5px solid #1d4ed8;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 2px 6px rgba(37, 99, 235, 0.32);
     }
-
     .day-step-next:active {
       background: #1d4ed8;
       transform: translateY(1px);
@@ -331,7 +329,7 @@
       </div>
 
       <div class="flex items-center justify-between gap-2 mt-1 pt-1 border-t text-[10px] font-semibold" style="border-color:rgba(255,255,255,0.06); color:var(--muted);">
-        <span id="liveDateClock">14.12.2026 • 18:57</span>
+        <span id="liveDateClock">14.12.2026 • 19:27</span>
         <button onclick="jumpToToday()" class="font-bold cursor-pointer bg-transparent border-0 p-0" style="color:var(--accent);">
           Обрано: <span id="selectedDateMini">2026-12-14</span>
         </button>
@@ -343,7 +341,6 @@
 
     <!-- ==================== 2. SINGLE-VIEWPORT HOME SCREEN ('Головна') ==================== -->
     <section id="screen-home" class="screen active">
-      <!-- Compact 4-Color Donut Indicator Card -->
       <div class="cb-card px-3.5 py-2.5 mb-2">
         <div class="flex items-center justify-between gap-2 mb-1.5">
           <span class="text-[10px] font-extrabold uppercase tracking-wider" style="color:var(--muted);">Баланс періоду</span>
@@ -367,7 +364,6 @@
             </div>
           </div>
 
-          <!-- 4-item Legend below the ring -->
           <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-0.5 mt-1.5 text-[10px] font-bold" style="color:var(--muted);">
             <span class="flex items-center gap-1 whitespace-nowrap"><i class="w-2 h-2 rounded-full inline-block" style="background:var(--green);"></i>Дохід</span>
             <span class="flex items-center gap-1 whitespace-nowrap"><i class="w-2 h-2 rounded-full inline-block" style="background:var(--amber);"></i>Чайові</span>
@@ -507,7 +503,128 @@
       </div>
     </section>
 
-    <!-- ==================== 5. 'ENVELOPES / КОНВЕРТИ' SCREEN ==================== -->
+    <!-- ==================== 5. 'ПРОГНОЗИ' (FORECASTS) SCREEN — NEW 5TH TAB ==================== -->
+    <section id="screen-forecasts" class="screen">
+      <!-- Top Daily Forecast Goal Ring & 3 Mini-Rings -->
+      <div class="cb-card p-3.5 mb-3">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider" style="color:var(--muted);">🎯 Прогноз на сьогодні (<span class="sel-date-lbl"></span>)</span>
+          <span id="fcStatusBadge" class="rounded-full px-2.5 py-0.5 text-[10px] font-extrabold border" style="background:var(--blue-soft); border-color:var(--blue); color:var(--blue);">План дня</span>
+        </div>
+
+        <div class="grid grid-cols-[126px_minmax(0,1fr)] gap-3 items-center mb-3">
+          <!-- Main Daily Goal Progress Ring -->
+          <div class="flex flex-col items-center">
+            <div class="relative w-[122px] h-[122px] flex items-center justify-center">
+              <svg class="w-[122px] h-[122px] -rotate-90" viewBox="0 0 122 122">
+                <circle cx="61" cy="61" r="49" fill="none" stroke="var(--surface-2)" stroke-width="11" />
+                <circle id="fcRingEnv" cx="61" cy="61" r="49" fill="none" stroke="var(--blue)" stroke-width="11" stroke-dasharray="0 307.88" stroke-dashoffset="0" />
+                <circle id="fcRingDebt" cx="61" cy="61" r="49" fill="none" stroke="var(--purple)" stroke-width="11" stroke-dasharray="0 307.88" stroke-dashoffset="0" />
+                <circle id="fcRingDailyExp" cx="61" cy="61" r="49" fill="none" stroke="var(--amber)" stroke-width="11" stroke-dasharray="0 307.88" stroke-dashoffset="0" />
+              </svg>
+              <div class="absolute inset-[15px] rounded-full flex flex-col items-center justify-center text-center p-1 border" style="background:var(--surface); border-color:var(--border);">
+                <div class="text-[8px] font-bold uppercase" style="color:var(--muted);">Ціль дня</div>
+                <div id="fcTotalTargetVal" class="text-[14px] font-black leading-tight break-words" style="color:var(--text);">0 PLN</div>
+                <div id="fcEarnedPctLbl" class="text-[9px] font-extrabold mt-0.5" style="color:var(--green);">0% зібрано</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Side: Earned Today vs Target & Free Surplus ("Собі") -->
+          <div class="flex flex-col gap-1.5 min-w-0">
+            <div class="cb-subcard px-3 py-2 flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold" style="color:var(--muted);">Зароблено сьогодні:</span>
+              <strong id="fcEarnedTodayVal" class="text-sm font-black whitespace-nowrap" style="color:var(--green);">0 PLN</strong>
+            </div>
+
+            <div class="cb-subcard px-3 py-2 flex items-center justify-between gap-2">
+              <span id="fcRemainingOrSurplusLbl" class="text-[11px] font-bold" style="color:var(--muted);">Ще треба заробити:</span>
+              <strong id="fcRemainingOrSurplusVal" class="text-sm font-black whitespace-nowrap" style="color:var(--amber);">0 PLN</strong>
+            </div>
+
+            <div class="cb-subcard px-3 py-2 flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold" style="color:var(--muted);">Залишок «собі» понад план:</span>
+              <strong id="fcFreeSelfVal" class="text-sm font-black whitespace-nowrap" style="color:var(--accent);">0 PLN</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Mini-Rings for Breakdown: Envelopes, Debts, Daily Forecasted Expenses -->
+        <div class="grid grid-cols-3 gap-2 pt-2.5 border-t" style="border-color:var(--border);">
+          <div class="cb-subcard p-2 flex flex-col items-center text-center">
+            <div class="relative w-12 h-12 flex items-center justify-center mb-1">
+              <svg class="w-12 h-12 -rotate-90" viewBox="0 0 48 48">
+                <circle cx="24" cy="24" r="19" fill="none" stroke="var(--bg)" stroke-width="5" />
+                <circle id="fcSubRingEnv" cx="24" cy="24" r="19" fill="none" stroke="var(--blue)" stroke-width="5" stroke-dasharray="119.38 0" stroke-linecap="round" />
+              </svg>
+              <span class="absolute text-[11px] font-black" style="color:var(--blue);">✉️</span>
+            </div>
+            <div class="text-[10px] font-extrabold">Конверти</div>
+            <div id="fcPartEnvVal" class="text-[11px] font-black mt-0.5" style="color:var(--blue);">0 PLN/д</div>
+          </div>
+
+          <div class="cb-subcard p-2 flex flex-col items-center text-center">
+            <div class="relative w-12 h-12 flex items-center justify-center mb-1">
+              <svg class="w-12 h-12 -rotate-90" viewBox="0 0 48 48">
+                <circle cx="24" cy="24" r="19" fill="none" stroke="var(--bg)" stroke-width="5" />
+                <circle id="fcSubRingDebt" cx="24" cy="24" r="19" fill="none" stroke="var(--purple)" stroke-width="5" stroke-dasharray="119.38 0" stroke-linecap="round" />
+              </svg>
+              <span class="absolute text-[11px] font-black" style="color:var(--purple);">🏦</span>
+            </div>
+            <div class="text-[10px] font-extrabold">Борги</div>
+            <div id="fcPartDebtVal" class="text-[11px] font-black mt-0.5" style="color:var(--purple);">0 PLN/д</div>
+          </div>
+
+          <div class="cb-subcard p-2 flex flex-col items-center text-center">
+            <div class="relative w-12 h-12 flex items-center justify-center mb-1">
+              <svg class="w-12 h-12 -rotate-90" viewBox="0 0 48 48">
+                <circle cx="24" cy="24" r="19" fill="none" stroke="var(--bg)" stroke-width="5" />
+                <circle id="fcSubRingExp" cx="24" cy="24" r="19" fill="none" stroke="var(--amber)" stroke-width="5" stroke-dasharray="119.38 0" stroke-linecap="round" />
+              </svg>
+              <span class="absolute text-[11px] font-black" style="color:var(--amber);">⛽</span>
+            </div>
+            <div class="text-[10px] font-extrabold">Щодня витрати</div>
+            <div id="fcPartDailyExpVal" class="text-[11px] font-black mt-0.5" style="color:var(--amber);">0 PLN/д</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Custom 'Щоденні прогнозовані витрати' Block (Fuel, Cigarettes, Coffee, etc.) -->
+      <div class="cb-card p-3.5 mb-3">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider block" style="color:var(--amber);">⛽ Щоденні прогнозовані витрати</span>
+            <span class="text-[10px] font-semibold" style="color:var(--muted);">Додаються до цілі кожного дня (можна вмикати/вимикати)</span>
+          </div>
+          <button onclick="openForecastExpModal(null)" class="rounded-full px-3 py-1 text-xs font-bold border shrink-0 cursor-pointer" style="background:var(--amber-soft); border-color:var(--amber); color:var(--amber);">+ Стаття</button>
+        </div>
+
+        <!-- Quick Presets for One-Tap Addition -->
+        <div class="flex flex-wrap gap-1.5 mb-2.5">
+          <button type="button" onclick="quickAddDailyForecastPreset('Заправка / Авто', 60)" class="rounded-full px-2.5 py-1 text-[10px] font-bold border cursor-pointer" style="background:var(--surface-2); border-color:var(--border); color:var(--text);">+ ⛽ Заправка</button>
+          <button type="button" onclick="quickAddDailyForecastPreset('Сигарети', 20)" class="rounded-full px-2.5 py-1 text-[10px] font-bold border cursor-pointer" style="background:var(--surface-2); border-color:var(--border); color:var(--text);">+ 🚬 Сигарети</button>
+          <button type="button" onclick="quickAddDailyForecastPreset('Кава / Обід', 15)" class="rounded-full px-2.5 py-1 text-[10px] font-bold border cursor-pointer" style="background:var(--surface-2); border-color:var(--border); color:var(--text);">+ ☕ Кава</button>
+        </div>
+
+        <div id="dailyForecastExpList"></div>
+
+        <div class="flex items-center justify-between pt-2 mt-2 border-t text-xs font-extrabold" style="border-color:var(--border);">
+          <span style="color:var(--muted);">Разом щоденних витрат у прогноз:</span>
+          <span id="dailyForecastExpTotal" style="color:var(--amber);">0 PLN / день</span>
+        </div>
+      </div>
+
+      <!-- Priority Roadmap: Envelopes + Debts with Target Dates & Daily Amounts -->
+      <div class="cb-card p-3.5 mb-3">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider" style="color:var(--muted);">📋 Куди і скільки відкладати (за пріоритетом)</span>
+          <span id="fcRoadmapTotalDaily" class="rounded-full px-2.5 py-0.5 text-[10px] font-extrabold border" style="background:var(--accent-soft); border-color:var(--accent); color:var(--accent);">0 PLN/д</span>
+        </div>
+        <div id="fcPriorityRoadmapList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. 'ENVELOPES / КОНВЕРТИ' SCREEN ==================== -->
     <section id="screen-envelopes" class="screen">
       <div class="cb-card p-3.5 mb-3">
         <div class="flex items-center justify-between gap-2 mb-2.5">
@@ -555,7 +672,7 @@
       </div>
     </section>
 
-    <!-- ==================== 6. 'КАЛЕНДАР' SCREEN ==================== -->
+    <!-- ==================== 7. 'КАЛЕНДАР' SCREEN ==================== -->
     <section id="screen-calendar" class="screen">
       <div class="cb-card p-3.5 mb-3">
         <div class="flex items-center justify-between gap-2 mb-2.5">
@@ -573,7 +690,7 @@
       </div>
     </section>
 
-    <!-- ==================== 7. 'АНАЛІТИКА' SCREEN ==================== -->
+    <!-- ==================== 8. 'АНАЛІТИКА' SCREEN ==================== -->
     <section id="screen-analytics" class="screen">
       <div class="grid grid-cols-3 gap-1.5 mb-3">
         <button id="ap-day" onclick="setAnalyticsPeriod('day')" class="cb-pill">День</button>
@@ -604,7 +721,7 @@
 
   </main>
 
-  <!-- ==================== LIGHT 'АРКУШ ДНЯ' MODAL WITH DISTINCT SHADED DAY-STEP BUTTONS ==================== -->
+  <!-- ==================== LIGHT 'АРКУШ ДНЯ' MODAL ==================== -->
   <div id="daySheetModal" class="sheet-modal-bg" onclick="if(event.target===this) closeDaySheet()">
     <div id="paperSheetBox" class="paper-sheet" onclick="event.stopPropagation()">
       <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b" style="border-color:#e2e8f0;">
@@ -615,7 +732,6 @@
         <button onclick="closeDaySheet()" class="w-9 h-9 rounded-full bg-slate-200 text-slate-900 border-0 text-lg font-extrabold cursor-pointer shrink-0" title="Закрити">×</button>
       </div>
 
-      <!-- Identical-shape Day Stepper Buttons with distinct shading/contrast -->
       <div class="grid grid-cols-2 gap-2 mb-2.5">
         <button type="button" onclick="shiftDaySheetDate(-1)" class="day-step-prev min-h-[38px] rounded-xl text-xs font-extrabold cursor-pointer flex items-center justify-center gap-1.5">
           <span>◀</span>
@@ -627,7 +743,6 @@
         </button>
       </div>
 
-      <!-- Summary Mini-Cards -->
       <div class="grid grid-cols-3 gap-1.5 mb-3">
         <div class="bg-white border border-slate-300 rounded-xl p-2 min-w-0">
           <span class="text-[10px] font-bold text-slate-500 block">Головний дохід</span>
@@ -664,6 +779,30 @@
         <input type="text" id="paperCmdInput" class="flex-1 min-w-0 h-10 bg-white border border-slate-400 rounded-xl px-2.5 text-slate-900 text-[13px] outline-none" placeholder="Додати задачу або запис у цей день..." onkeydown="if(event.key==='Enter') handleDaySheetCommand(this.value)" />
         <button onclick="handleDaySheetCommand(document.getElementById('paperCmdInput').value)" class="h-10 px-3 rounded-xl font-extrabold text-xs shrink-0 cursor-pointer border-0" style="background:var(--accent); color:var(--accent-fg);">Додати</button>
       </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD / EDIT DAILY FORECASTED EXPENSE ==================== -->
+  <div id="forecastExpModal" class="modal-bg" onclick="if(event.target===this) closeModal('forecastExpModal')">
+    <div class="modal-sheet">
+      <div class="w-9 h-1 rounded-full mx-auto mb-3" style="background:var(--border);"></div>
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <strong id="feModalTitle" class="text-[15px] font-extrabold">⛽ Щоденна прогнозована витрата</strong>
+        <button onclick="closeModal('forecastExpModal')" class="rounded-full w-8 h-8 text-sm font-bold border cursor-pointer" style="background:var(--surface-2); border-color:var(--border);">×</button>
+      </div>
+
+      <label class="block text-xs font-semibold mb-1" style="color:var(--muted);">Назва колонки / витрати</label>
+      <input type="text" id="feNameInp" class="cb-inp mb-2.5" placeholder="Напр.: Заправка авто, Сигарети, Кава..." onkeydown="if(event.key==='Enter') saveForecastExpModal()" />
+
+      <label class="block text-xs font-semibold mb-1" style="color:var(--muted);">Прогнозована сума на день (<span class="curr-txt">PLN</span>)</label>
+      <input type="number" step="0.01" id="feAmountInp" class="cb-inp mb-2.5" placeholder="50" onkeydown="if(event.key==='Enter') saveForecastExpModal()" />
+
+      <label class="flex items-center gap-2 text-xs font-semibold mb-3 cursor-pointer">
+        <input type="checkbox" id="feActiveChk" checked style="width:18px; height:18px; accent-color:var(--accent);" />
+        <span>Враховувати в денну ціль заробітку</span>
+      </label>
+
+      <div id="feModalActions"></div>
     </div>
   </div>
 
@@ -716,7 +855,6 @@
         <input type="number" id="cfgSelfPct" class="cb-inp" oninput="saveAllSettings()" />
       </div>
 
-      <!-- Expandable 'Додатковий дохід' with inline pills -->
       <button type="button" id="extraIncToggleBtn" onclick="toggleExtraIncomeSection()" class="w-full p-3 rounded-xl border flex items-center justify-between gap-2 text-[13px] font-extrabold cursor-pointer mb-2.5" style="background:var(--surface-2); border-color:var(--border); color:var(--text);">
         <span>➕ Додатковий дохід</span>
         <span id="extraIncToggleStatus" class="text-[11px]" style="color:var(--blue);">Налаштувати ▾</span>
@@ -961,41 +1099,48 @@
     </div>
   </div>
 
-  <!-- ==================== BOTTOM NAVIGATION BAR ==================== -->
-  <nav class="fixed bottom-0 left-0 right-0 z-40 border-t px-2 pt-1 pb-1.5" style="background:var(--bg); border-color:var(--border);">
-    <div class="max-w-[480px] mx-auto grid grid-cols-4 gap-1.5 items-center justify-items-center">
-      <button id="dock-home" onclick="switchScreen('home')" class="dock-item active flex flex-col items-center gap-0.5 bg-transparent border-0 text-[10px] font-bold cursor-pointer p-0.5" style="color:var(--muted);">
-        <span class="circle-icon w-9 h-9 rounded-full border flex items-center justify-center text-base transition-all" style="background:var(--surface); border-color:var(--border);">🏠</span>
-        <span>Головна</span>
+  <!-- ==================== 5-TAB BOTTOM NAVIGATION BAR ==================== -->
+  <nav class="fixed bottom-0 left-0 right-0 z-40 border-t px-1 pt-1 pb-1.5" style="background:var(--bg); border-color:var(--border);">
+    <div class="max-w-[480px] mx-auto grid grid-cols-5 gap-0.5 items-center justify-items-center">
+      <button id="dock-home" onclick="switchScreen('home')" class="dock-item active flex flex-col items-center gap-0.5 bg-transparent border-0 text-[9px] font-bold cursor-pointer p-0.5 min-w-0" style="color:var(--muted);">
+        <span class="circle-icon w-9 h-9 rounded-full border flex items-center justify-center text-[15px] transition-all" style="background:var(--surface); border-color:var(--border);">🏠</span>
+        <span class="truncate max-w-full">Головна</span>
       </button>
-      <button id="dock-calendar" onclick="switchScreen('calendar')" class="dock-item flex flex-col items-center gap-0.5 bg-transparent border-0 text-[10px] font-bold cursor-pointer p-0.5" style="color:var(--muted);">
-        <span class="circle-icon w-9 h-9 rounded-full border flex items-center justify-center text-base transition-all" style="background:var(--surface); border-color:var(--border);">📅</span>
-        <span>Календар</span>
+
+      <button id="dock-calendar" onclick="switchScreen('calendar')" class="dock-item flex flex-col items-center gap-0.5 bg-transparent border-0 text-[9px] font-bold cursor-pointer p-0.5 min-w-0" style="color:var(--muted);">
+        <span class="circle-icon w-9 h-9 rounded-full border flex items-center justify-center text-[15px] transition-all" style="background:var(--surface); border-color:var(--border);">📅</span>
+        <span class="truncate max-w-full">Календар</span>
       </button>
-      <button id="dock-analytics" onclick="switchScreen('analytics')" class="dock-item flex flex-col items-center gap-0.5 bg-transparent border-0 text-[10px] font-bold cursor-pointer p-0.5" style="color:var(--muted);">
-        <span class="circle-icon w-9 h-9 rounded-full border flex items-center justify-center text-base transition-all" style="background:var(--surface); border-color:var(--border);">📊</span>
-        <span>Аналітика</span>
+
+      <button id="dock-forecasts" onclick="switchScreen('forecasts')" class="dock-item flex flex-col items-center gap-0.5 bg-transparent border-0 text-[9px] font-bold cursor-pointer p-0.5 min-w-0" style="color:var(--muted);">
+        <span class="circle-icon w-9 h-9 rounded-full border flex items-center justify-center text-[15px] transition-all" style="background:var(--surface); border-color:var(--border);">🎯</span>
+        <span class="truncate max-w-full">Прогнози</span>
       </button>
-      <button id="dock-envelopes" onclick="switchScreen('envelopes')" class="dock-item flex flex-col items-center gap-0.5 bg-transparent border-0 text-[10px] font-bold cursor-pointer p-0.5" style="color:var(--muted);">
-        <span class="circle-icon w-9 h-9 rounded-full border flex items-center justify-center text-base transition-all" style="background:var(--surface); border-color:var(--border);">✉️</span>
-        <span>Envelopes</span>
+
+      <button id="dock-analytics" onclick="switchScreen('analytics')" class="dock-item flex flex-col items-center gap-0.5 bg-transparent border-0 text-[9px] font-bold cursor-pointer p-0.5 min-w-0" style="color:var(--muted);">
+        <span class="circle-icon w-9 h-9 rounded-full border flex items-center justify-center text-[15px] transition-all" style="background:var(--surface); border-color:var(--border);">📊</span>
+        <span class="truncate max-w-full">Аналітика</span>
+      </button>
+
+      <button id="dock-envelopes" onclick="switchScreen('envelopes')" class="dock-item flex flex-col items-center gap-0.5 bg-transparent border-0 text-[9px] font-bold cursor-pointer p-0.5 min-w-0" style="color:var(--muted);">
+        <span class="circle-icon w-9 h-9 rounded-full border flex items-center justify-center text-[15px] transition-all" style="background:var(--surface); border-color:var(--border);">✉️</span>
+        <span class="truncate max-w-full">Envelopes</span>
       </button>
     </div>
   </nav>
 
   <script>
-    const STORAGE_KEY = 'cashbox_v24_data';
+    const STORAGE_KEY = 'cashbox_v25_data';
     const COMPAT_KEYS = [
-      'cashbox_v23_data', 'cashbox_v22_data', 'cashbox_v21_data',
-      'cashbox_v20_data', 'cashbox_v19_data', 'cashbox_v18_data',
-      'cashbox_v17_data', 'cashbox_v16_data', 'cashbox_v16',
-      'cashbox_v15_data', 'cashbox_v15',
+      'cashbox_v24_data', 'cashbox_v23_data', 'cashbox_v22_data', 'cashbox_v21_data',
+      'cashbox_v20_data', 'cashbox_v19_data', 'cashbox_v18_data', 'cashbox_v17_data',
+      'cashbox_v16_data', 'cashbox_v16', 'cashbox_v15_data', 'cashbox_v15',
       'programator_v14_data', 'programator_v14', 'programator_v13_data',
       'programator_v12_data', 'programator_v11_data', 'programator_v10_data',
       'programator_v9_data', 'programator_v9_state', 'programator_v8_state', 'programator_data'
     ];
 
-    const TAB_ORDER = ['home', 'calendar', 'analytics', 'envelopes'];
+    const TAB_ORDER = ['home', 'calendar', 'forecasts', 'analytics', 'envelopes'];
     const SUB_TAB_PARENT = {
       income: 'home',
       expenses: 'home'
@@ -1109,6 +1254,7 @@
           { id: 'env_food', name: 'Харчування', monthlyAmount: 2000, saved: 0, priority: 2, targetDate: '' },
           { id: 'env_save', name: 'Подушка', monthlyAmount: 1000, saved: 0, priority: 3, targetDate: '' }
         ],
+        dailyForecastExpenses: [],
         days: {}
       };
     }
@@ -1187,6 +1333,15 @@
           }));
         }
 
+        if (Array.isArray(p.dailyForecastExpenses)) {
+          base.dailyForecastExpenses = p.dailyForecastExpenses.map(item => ({
+            id: item.id || 'fe_' + Date.now() + Math.random(),
+            name: item.name || 'Витрата',
+            dailyAmount: Math.max(0, parseFloat(item.dailyAmount) || 0),
+            active: item.active !== false
+          }));
+        }
+
         if (p.days && typeof p.days === 'object') {
           Object.entries(p.days).forEach(([dateStr, d]) => {
             const mainInc = parseFloat(d.mainIncome ?? d.income) || 0;
@@ -1245,13 +1400,14 @@
     let editingDebtId = null;
     let activePayDebtId = null;
     let activePayIsEarly = true;
+    let editingForecastExpId = null;
     let extraSectionExpanded = false;
     let envDistMode = 'auto';
     let resetConfirmArmed = false;
 
     function curr() { return state.settings.currency || 'PLN'; }
 
-    // ==================== TOUCH SWIPE NAVIGATION ====================
+    // ==================== TOUCH SWIPE NAVIGATION ACROSS ALL 5 TABS ====================
     function isAnyModalOpen() {
       if (document.getElementById('daySheetModal').classList.contains('open')) return true;
       const modals = document.querySelectorAll('.modal-bg');
@@ -1327,7 +1483,7 @@
       }, { passive: true });
     }
 
-    // ==================== MATH FOR DEBTS & ENVELOPES ====================
+    // ==================== FORECASTING, ENVELOPES & DEBTS MATH ====================
     function getSortedEnvelopes() {
       return state.envelopes.slice().sort((a, b) => {
         const pa = parseInt(a.priority) || 99;
@@ -1372,6 +1528,42 @@
         return payAmt;
       }
       return Math.round((payAmt / wd) * 10) / 10;
+    }
+
+    function calcDailyForecastExpensesTotal() {
+      return (state.dailyForecastExpenses || []).reduce((sum, item) => {
+        if (!item.active) return sum;
+        return sum + (Math.max(0, parseFloat(item.dailyAmount) || 0));
+      }, 0);
+    }
+
+    function calcForecastMetrics(refDateISO) {
+      let envDaily = 0;
+      state.envelopes.forEach(e => { envDaily += calcEnvelopeDailyNeed(e, refDateISO); });
+
+      let debtDaily = 0;
+      state.debts.forEach(d => { debtDaily += calcDebtDailyNeed(d, refDateISO); });
+
+      const dailyExpForecast = calcDailyForecastExpensesTotal();
+      const totalDailyTarget = Math.round((envDaily + debtDaily + dailyExpForecast) * 10) / 10;
+      const earnedToday = getDayTotalIncome(refDateISO);
+
+      const remainingToEarn = Math.max(0, Math.round((totalDailyTarget - earnedToday) * 10) / 10);
+      const surplusSelf = Math.max(0, Math.round((earnedToday - totalDailyTarget) * 10) / 10);
+      const progressPct = totalDailyTarget > 0
+        ? Math.min(100, Math.round((earnedToday / totalDailyTarget) * 100))
+        : (earnedToday > 0 ? 100 : 0);
+
+      return {
+        envDaily: Math.round(envDaily * 10) / 10,
+        debtDaily: Math.round(debtDaily * 10) / 10,
+        dailyExpForecast: Math.round(dailyExpForecast * 10) / 10,
+        totalDailyTarget,
+        earnedToday,
+        remainingToEarn,
+        surplusSelf,
+        progressPct
+      };
     }
 
     // ==================== CLOCK, THEME, CURRENCY ====================
@@ -1578,7 +1770,6 @@
       }
       document.getElementById('homeScheduleChip').textContent = scheduleBadge;
 
-      // 4-color Donut Ring (circumference = 2 * PI * 50 = 314.16)
       const circ = 314.16;
       const arcMain = document.getElementById('arcMain');
       const arcTips = document.getElementById('arcTips');
@@ -2152,7 +2343,263 @@
       renderAll();
     }
 
-    // ==================== 5. 'ENVELOPES / КОНВЕРТИ' SCREEN ====================
+    // ==================== 5. 'ПРОГНОЗИ' (FORECASTS) SCREEN ====================
+    function renderForecastsScreen() {
+      const c = curr();
+      document.querySelectorAll('.sel-date-lbl').forEach(el => { el.textContent = selectedDate; });
+
+      const fc = calcForecastMetrics(selectedDate);
+      document.getElementById('fcTotalTargetVal').textContent = `${Math.round(fc.totalDailyTarget)} ${c}`;
+      document.getElementById('fcEarnedTodayVal').textContent = `${Math.round(fc.earnedToday)} ${c}`;
+      document.getElementById('fcEarnedPctLbl').textContent = `${fc.progressPct}% цілі`;
+
+      const badge = document.getElementById('fcStatusBadge');
+      const remLbl = document.getElementById('fcRemainingOrSurplusLbl');
+      const remVal = document.getElementById('fcRemainingOrSurplusVal');
+
+      if (fc.earnedToday >= fc.totalDailyTarget && fc.totalDailyTarget > 0) {
+        badge.textContent = '✓ Ціль дня виконана';
+        badge.style.background = 'var(--green-soft)';
+        badge.style.borderColor = 'var(--green)';
+        badge.style.color = 'var(--green)';
+        remLbl.textContent = 'До цілі залишилось:';
+        remVal.textContent = `0 ${c}`;
+        remVal.style.color = 'var(--green)';
+      } else {
+        badge.textContent = `Треба заробити: ${Math.round(fc.totalDailyTarget)} ${c}`;
+        badge.style.background = 'var(--blue-soft)';
+        badge.style.borderColor = 'var(--blue)';
+        badge.style.color = 'var(--blue)';
+        remLbl.textContent = 'Ще треба заробити:';
+        remVal.textContent = `${Math.round(fc.remainingToEarn)} ${c}`;
+        remVal.style.color = 'var(--amber)';
+      }
+
+      document.getElementById('fcFreeSelfVal').textContent = `${Math.round(fc.surplusSelf)} ${c}`;
+
+      // Main 3-segment target composition ring (circumference = 2 * PI * 49 = 307.88)
+      const circ = 307.88;
+      const arcE = document.getElementById('fcRingEnv');
+      const arcD = document.getElementById('fcRingDebt');
+      const arcX = document.getElementById('fcRingDailyExp');
+
+      if (fc.totalDailyTarget > 0) {
+        const lenE = (fc.envDaily / fc.totalDailyTarget) * circ;
+        const lenD = (fc.debtDaily / fc.totalDailyTarget) * circ;
+        const lenX = Math.max(0, circ - lenE - lenD);
+
+        arcE.setAttribute('stroke-dasharray', `${lenE.toFixed(1)} ${circ}`);
+        arcE.setAttribute('stroke-dashoffset', '0');
+
+        arcD.setAttribute('stroke-dasharray', `${lenD.toFixed(1)} ${circ}`);
+        arcD.setAttribute('stroke-dashoffset', `${(-lenE).toFixed(1)}`);
+
+        arcX.setAttribute('stroke-dasharray', `${lenX.toFixed(1)} ${circ}`);
+        arcX.setAttribute('stroke-dashoffset', `${(-(lenE + lenD)).toFixed(1)}`);
+      } else {
+        arcE.setAttribute('stroke-dasharray', `0 ${circ}`);
+        arcD.setAttribute('stroke-dasharray', `0 ${circ}`);
+        arcX.setAttribute('stroke-dasharray', `0 ${circ}`);
+      }
+
+      // 3 Sub-Rings Values & Progress
+      document.getElementById('fcPartEnvVal').textContent = `${Math.round(fc.envDaily)} ${c}/д`;
+      document.getElementById('fcPartDebtVal').textContent = `${Math.round(fc.debtDaily)} ${c}/д`;
+      document.getElementById('fcPartDailyExpVal').textContent = `${Math.round(fc.dailyExpForecast)} ${c}/д`;
+
+      const subCirc = 119.38;
+      const ratio = fc.totalDailyTarget > 0 ? Math.min(1, fc.earnedToday / fc.totalDailyTarget) : 0;
+      const fillSub = (ratio * subCirc).toFixed(1);
+      ['fcSubRingEnv', 'fcSubRingDebt', 'fcSubRingExp'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute('stroke-dasharray', `${fillSub} ${subCirc}`);
+      });
+
+      // Daily Forecasted Expenses List
+      const feList = document.getElementById('dailyForecastExpList');
+      const items = state.dailyForecastExpenses || [];
+      if (!items.length) {
+        feList.innerHTML = `<div class="text-xs py-1" style="color:var(--muted);">Поки що немає постійних денних витрат. Натисніть «+ Стаття» або оберіть швидкий шаблон вище (напр. Заправка 60 ${c}).</div>`;
+      } else {
+        feList.innerHTML = items.map(it => `
+          <div class="flex items-center justify-between gap-2 py-2 border-b last:border-b-0" style="border-color:var(--border);">
+            <label class="flex items-center gap-2.5 min-w-0 flex-1 cursor-pointer">
+              <input type="checkbox" ${it.active ? 'checked' : ''} onchange="toggleForecastExpActive('${it.id}')" style="width:17px; height:17px; accent-color:var(--amber);" />
+              <div class="min-w-0 flex-1">
+                <div class="text-xs font-extrabold truncate ${it.active ? '' : 'line-through opacity-50'}">${it.name}</div>
+                <div class="text-[10px]" style="color:var(--muted);">${it.active ? 'Включено у прогноз дня' : 'Вимкнено (вихідний)'}</div>
+              </div>
+            </label>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <strong class="text-xs" style="color:${it.active ? 'var(--amber)' : 'var(--muted)'};">${Math.round(it.dailyAmount)} ${c}/д</strong>
+              <button onclick="openForecastExpModal('${it.id}')" class="w-7 h-7 rounded-lg border text-[11px] cursor-pointer" style="background:var(--surface-2); border-color:var(--border); color:var(--muted);" title="Редагувати">✏️</button>
+            </div>
+          </div>
+        `).join('');
+      }
+      document.getElementById('dailyForecastExpTotal').textContent = `${Math.round(fc.dailyExpForecast)} ${c} / день`;
+
+      // Priority Roadmap (Debts + Envelopes)
+      const roadmap = [];
+      state.debts.forEach(d => {
+        const rem = Math.max(0, parseFloat(d.totalDebt) || 0);
+        if (rem <= 0) return;
+        const payAmt = Math.min(rem, Math.max(0, parseFloat(d.monthlyPayment) || rem));
+        const daily = calcDebtDailyNeed(d, selectedDate);
+        roadmap.push({
+          kind: 'debt',
+          prio: 0,
+          title: `🏦 ${d.name}`,
+          badge: d.paidCurrent ? 'Сплачено за період' : 'Борг / Кредит',
+          badgeColor: d.paidCurrent ? 'var(--green)' : 'var(--purple)',
+          dateStr: d.nextPayDate,
+          remaining: d.paidCurrent ? 0 : payAmt,
+          dailyNeed: daily,
+          action: () => switchScreen('expenses')
+        });
+      });
+
+      getSortedEnvelopes().forEach(env => {
+        const target = Math.max(0, parseFloat(env.monthlyAmount) || 0);
+        const saved = Math.max(0, parseFloat(env.saved) || 0);
+        const rem = Math.max(0, target - saved);
+        const daily = calcEnvelopeDailyNeed(env, selectedDate);
+        roadmap.push({
+          kind: 'env',
+          prio: parseInt(env.priority) || 2,
+          title: `✉️ ${env.name}`,
+          badge: `Пріоритет #${env.priority || 1}`,
+          badgeColor: (parseInt(env.priority) || 2) === 1 ? 'var(--amber)' : 'var(--blue)',
+          dateStr: env.targetDate,
+          remaining: rem,
+          dailyNeed: daily,
+          action: () => openEnvOpModal(env.id)
+        });
+      });
+
+      const totalSaveDaily = Math.round((fc.envDaily + fc.debtDaily) * 10) / 10;
+      document.getElementById('fcRoadmapTotalDaily').textContent = `Відкладати: ${Math.round(totalSaveDaily)} ${c}/д`;
+
+      const rmMount = document.getElementById('fcPriorityRoadmapList');
+      if (!roadmap.length) {
+        rmMount.innerHTML = `<div class="text-xs" style="color:var(--muted);">Додайте конверти або кредити, щоб побачити покроковий графік збору.</div>`;
+      } else {
+        rmMount.innerHTML = roadmap.map((item, idx) => {
+          let dateText = 'Без кінцевої дати';
+          if (item.dateStr) {
+            const diff = daysBetweenISO(selectedDate, item.dateStr);
+            const fmt = formatDisplayDate(item.dateStr);
+            if (item.remaining <= 0) dateText = `✓ Виконано (${fmt})`;
+            else if (diff < 0) dateText = `Строк минув (${fmt})`;
+            else if (diff === 0) dateText = `Сьогодні (${fmt})`;
+            else dateText = `До ${fmt} (залишилось ${diff} дн.)`;
+          }
+
+          return `
+            <div onclick="${item.kind === 'debt' ? "switchScreen('expenses')" : "switchScreen('envelopes')"}" class="cb-subcard p-2.5 mb-2 last:mb-0 cursor-pointer">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <strong class="text-xs font-extrabold truncate">${idx + 1}. ${item.title}</strong>
+                <span class="rounded-full px-2 py-0.5 text-[10px] font-extrabold border shrink-0" style="border-color:${item.badgeColor}; color:${item.badgeColor};">${item.badge}</span>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-1 text-[11px]" style="color:var(--muted);">
+                <span>${dateText}</span>
+                <span>Залишилось: <strong style="color:var(--text);">${Math.round(item.remaining)} ${c}</strong></span>
+              </div>
+              <div class="flex items-center justify-between mt-1 pt-1 border-t text-xs font-extrabold" style="border-color:rgba(255,255,255,0.06);">
+                <span style="color:var(--muted);">Відкладати щодня:</span>
+                <span style="color:${item.dailyNeed > 0 ? 'var(--green)' : 'var(--muted)'};">${Math.round(item.dailyNeed)} ${c} / день</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function quickAddDailyForecastPreset(name, amount) {
+      state.dailyForecastExpenses = state.dailyForecastExpenses || [];
+      const existing = state.dailyForecastExpenses.find(x => x.name.toLowerCase() === name.toLowerCase());
+      if (existing) {
+        existing.active = true;
+      } else {
+        state.dailyForecastExpenses.push({
+          id: 'fe_' + Date.now() + Math.random(),
+          name,
+          dailyAmount: amount,
+          active: true
+        });
+      }
+      saveState();
+      renderAll();
+    }
+
+    function toggleForecastExpActive(id) {
+      const item = (state.dailyForecastExpenses || []).find(x => x.id === id);
+      if (!item) return;
+      item.active = !item.active;
+      saveState();
+      renderAll();
+    }
+
+    function openForecastExpModal(id) {
+      editingForecastExpId = id;
+      const actionsMount = document.getElementById('feModalActions');
+      if (id) {
+        const item = (state.dailyForecastExpenses || []).find(x => x.id === id);
+        document.getElementById('feModalTitle').textContent = '✏️ Редагувати денну витрату';
+        document.getElementById('feNameInp').value = item.name;
+        document.getElementById('feAmountInp').value = item.dailyAmount || '';
+        document.getElementById('feActiveChk').checked = item.active !== false;
+        actionsMount.innerHTML = `
+          <div class="action-grid-2">
+            <button type="button" class="action-btn-half border-0" style="background:var(--accent); color:var(--accent-fg);" onclick="saveForecastExpModal()">Зберегти</button>
+            <button type="button" class="action-btn-half border" style="background:var(--red-soft); border-color:var(--red); color:var(--red);" onclick="deleteForecastExpModal()">Видалити</button>
+          </div>
+        `;
+      } else {
+        document.getElementById('feModalTitle').textContent = '➕ Нова щоденна витрата';
+        document.getElementById('feNameInp').value = '';
+        document.getElementById('feAmountInp').value = '';
+        document.getElementById('feActiveChk').checked = true;
+        actionsMount.innerHTML = `
+          <button type="button" class="cb-btn-primary" onclick="saveForecastExpModal()">Зберегти</button>
+        `;
+      }
+      document.getElementById('forecastExpModal').classList.add('open');
+      setTimeout(() => document.getElementById('feNameInp').focus(), 60);
+    }
+
+    function saveForecastExpModal() {
+      const name = document.getElementById('feNameInp').value.trim();
+      if (!name) return;
+      const dailyAmount = Math.max(0, parseFloat(document.getElementById('feAmountInp').value) || 0);
+      const active = document.getElementById('feActiveChk').checked;
+
+      state.dailyForecastExpenses = state.dailyForecastExpenses || [];
+      if (editingForecastExpId) {
+        const item = state.dailyForecastExpenses.find(x => x.id === editingForecastExpId);
+        if (item) Object.assign(item, { name, dailyAmount, active });
+      } else {
+        state.dailyForecastExpenses.push({
+          id: 'fe_' + Date.now() + Math.random(),
+          name,
+          dailyAmount,
+          active
+        });
+      }
+      saveState();
+      closeModal('forecastExpModal');
+      renderAll();
+    }
+
+    function deleteForecastExpModal() {
+      if (!editingForecastExpId) return;
+      state.dailyForecastExpenses = (state.dailyForecastExpenses || []).filter(x => x.id !== editingForecastExpId);
+      saveState();
+      closeModal('forecastExpModal');
+      renderAll();
+    }
+
+    // ==================== 6. 'ENVELOPES / КОНВЕРТИ' SCREEN ====================
     function setEnvDistMode(mode) {
       envDistMode = mode;
       document.getElementById('envModeAutoBtn').classList.toggle('active', mode === 'auto');
@@ -2449,7 +2896,7 @@
       renderAll();
     }
 
-    // ==================== 6. CALENDAR & DAY SHEET WITH SHADED STEP BUTTONS ====================
+    // ==================== 7. CALENDAR & DAY SHEET ====================
     function shiftCalMonth(delta) {
       calCursor.setMonth(calCursor.getMonth() + delta);
       renderCalendarScreen();
@@ -2693,7 +3140,7 @@
       renderPaperDaySheet();
     }
 
-    // ==================== 7. ANALYTICS ====================
+    // ==================== 8. ANALYTICS ====================
     function setAnalyticsPeriod(p) {
       anaPeriod = p;
       ['day', 'week', 'month'].forEach(k => {
@@ -3135,6 +3582,12 @@
         return;
       }
 
+      if (/(відкрий|покажи).*(прогноз)/i.test(lower)) {
+        switchScreen('forecasts');
+        document.getElementById('quickCmdInput').value = '';
+        return;
+      }
+
       if (/(відкрий|покажи).*(доход|cash)/i.test(lower)) {
         switchScreen('income');
         document.getElementById('quickCmdInput').value = '';
@@ -3309,6 +3762,7 @@
         income: 'dock-home',
         expenses: 'dock-home',
         calendar: 'dock-calendar',
+        forecasts: 'dock-forecasts',
         analytics: 'dock-analytics',
         envelopes: 'dock-envelopes'
       };
@@ -3319,6 +3773,7 @@
       if (name === 'home') renderHome();
       if (name === 'income') renderIncomeScreen();
       if (name === 'expenses') renderExpensesScreen();
+      if (name === 'forecasts') renderForecastsScreen();
       if (name === 'envelopes') renderEnvelopesScreen();
       if (name === 'calendar') renderCalendarScreen();
       if (name === 'analytics') renderAnalyticsScreen();
@@ -3329,6 +3784,7 @@
       renderHome();
       if (document.getElementById('screen-income').classList.contains('active')) renderIncomeScreen();
       if (document.getElementById('screen-expenses').classList.contains('active')) renderExpensesScreen();
+      if (document.getElementById('screen-forecasts').classList.contains('active')) renderForecastsScreen();
       if (document.getElementById('screen-envelopes').classList.contains('active')) renderEnvelopesScreen();
       if (document.getElementById('screen-calendar').classList.contains('active')) renderCalendarScreen();
       if (document.getElementById('screen-analytics').classList.contains('active')) renderAnalyticsScreen();
