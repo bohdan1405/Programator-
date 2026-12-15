@@ -1,16 +1,15 @@
 <!DOCTYPE html>
-<html lang="uk" data-theme="muted">
+<html lang="uk" data-theme="navy">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#12161c" />
-  <title>CashBox v25</title>
+  <meta name="theme-color" content="#0b0f17" />
+  <title>CashBox v28</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
-    /* Strict mobile box-sizing and overflow protection */
     *, *::before, *::after {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
@@ -25,31 +24,31 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
-    /* Theme 1: Muted / Calm (Default) */
-    [data-theme="muted"] {
-      --bg: #12161c;
-      --surface: #1a2029;
-      --surface-2: #222935;
-      --border: #2e3746;
-      --text: #e6ebf2;
-      --muted: #8b96a8;
-      --accent: #5e9e8c;
-      --accent-fg: #0c1411;
-      --accent-soft: rgba(94, 158, 140, 0.16);
-      --green: #10b981;
-      --green-soft: rgba(16, 185, 129, 0.16);
-      --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.16);
-      --blue: #3b82f6;
-      --blue-soft: rgba(59, 130, 246, 0.16);
-      --red: #ef4444;
-      --red-soft: rgba(239, 68, 68, 0.16);
+    /* Тема 1: Темно-синя CashBox (за замовчуванням) */
+    [data-theme="navy"] {
+      --bg: #0b0f17;
+      --surface: #131a26;
+      --surface-2: #1b2434;
+      --border: #283449;
+      --text: #f1f5f9;
+      --muted: #8b9bb4;
+      --accent: #34d399;
+      --accent-fg: #051811;
+      --accent-soft: rgba(52, 211, 153, 0.16);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.16);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.16);
+      --blue: #60a5fa;
+      --blue-soft: rgba(96, 165, 250, 0.16);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.16);
       --purple: #a78bfa;
       --purple-soft: rgba(167, 139, 250, 0.16);
-      --shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
     }
 
-    /* Theme 2: Vibrant / Color */
+    /* Тема 2: Кольорова */
     [data-theme="vibrant"] {
       --bg: #090e1d;
       --surface: #111b33;
@@ -70,31 +69,31 @@
       --red-soft: rgba(255, 71, 87, 0.18);
       --purple: #c084fc;
       --purple-soft: rgba(192, 132, 252, 0.18);
-      --shadow: 0 6px 22px rgba(0, 0, 0, 0.38);
+      --shadow: 0 6px 22px rgba(0, 0, 0, 0.42);
     }
 
-    /* Theme 3: Dark Classic */
-    [data-theme="dark"] {
-      --bg: #0d0e11;
-      --surface: #16181d;
-      --surface-2: #20232a;
-      --border: #2e323c;
-      --text: #ffffff;
+    /* Тема 3: Графіт */
+    [data-theme="graphite"] {
+      --bg: #111317;
+      --surface: #191c22;
+      --surface-2: #22262e;
+      --border: #313743;
+      --text: #f3f4f6;
       --muted: #9ca3af;
-      --accent: #3b82f6;
-      --accent-fg: #ffffff;
-      --accent-soft: rgba(59, 130, 246, 0.18);
-      --green: #22c55e;
-      --green-soft: rgba(34, 197, 94, 0.16);
-      --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.16);
-      --blue: #3b82f6;
-      --blue-soft: rgba(59, 130, 246, 0.16);
-      --red: #ef4444;
-      --red-soft: rgba(239, 68, 68, 0.16);
-      --purple: #a855f7;
-      --purple-soft: rgba(168, 85, 247, 0.16);
-      --shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      --accent: #60a5fa;
+      --accent-fg: #081220;
+      --accent-soft: rgba(96, 165, 250, 0.18);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.16);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.16);
+      --blue: #60a5fa;
+      --blue-soft: rgba(96, 165, 250, 0.16);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.16);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.16);
+      --shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
     }
 
     body {
@@ -125,9 +124,9 @@
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px 11px;
+      padding: 8px 10px;
       color: var(--text);
-      font-size: 14px;
+      font-size: 13px;
       outline: none;
     }
 
@@ -190,34 +189,34 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Distinct shaded/contrasting day-step buttons in Calendar Day Sheet */
-    .day-step-prev {
+    /* Виділені кнопки гортання днів у Календарі та тижнів/місяців у деталях категорії */
+    .step-btn-prev {
       background: #1e293b;
       color: #f8fafc;
-      border: 1.5px solid #0f172a;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 2px 6px rgba(15, 23, 42, 0.25);
+      border: 1.5px solid #334155;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 6px rgba(0, 0, 0, 0.28);
     }
-    .day-step-prev:active {
+    .step-btn-prev:active {
       background: #0f172a;
       transform: translateY(1px);
     }
 
-    .day-step-next {
+    .step-btn-next {
       background: #2563eb;
       color: #ffffff;
-      border: 1.5px solid #1d4ed8;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 2px 6px rgba(37, 99, 235, 0.32);
+      border: 1.5px solid #3b82f6;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 2px 6px rgba(37, 99, 235, 0.35);
     }
-    .day-step-next:active {
+    .step-btn-next:active {
       background: #1d4ed8;
       transform: translateY(1px);
     }
 
-    /* Bottom modal sheets strictly constrained to viewport width */
+    /* Нижні модальні шторки */
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.74);
+      background: rgba(0, 0, 0, 0.76);
       z-index: 65;
       display: none;
       align-items: flex-end;
@@ -236,6 +235,38 @@
       max-height: 90vh;
       overflow-y: auto;
       overflow-x: hidden;
+    }
+
+    /* Повноекранний лист категорії всередині CashBox (за єдиним стандартом із Календарем) */
+    .cat-sheet-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 15, 0.86);
+      z-index: 70;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+    .cat-sheet-overlay.open { display: flex; }
+
+    .cat-sheet-panel {
+      width: 100%;
+      max-width: 480px;
+      height: 94vh;
+      background: var(--bg);
+      border-top: 2px solid var(--border);
+      border-radius: 22px 22px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.6);
+      animation: sheetSlideUp 0.2s ease-out;
+    }
+
+    @keyframes sheetSlideUp {
+      from { transform: translateY(24px); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
     }
 
     .action-grid-2 {
@@ -264,11 +295,11 @@
       gap: 5px;
     }
 
-    /* Light 'Аркуш дня' modal in Calendar */
+    /* Світлий 'Аркуш дня' в Календарі */
     .sheet-modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.76);
+      background: rgba(0, 0, 0, 0.78);
       z-index: 75;
       display: none;
       align-items: center;
@@ -314,7 +345,7 @@
 </head>
 <body>
 
-  <!-- ==================== 1. COMPACT TOP BAR ==================== -->
+  <!-- ==================== 1. ВЕРХНЯ ПАНЕЛЬ ==================== -->
   <header class="sticky top-0 z-30 w-full border-b px-3 pt-2 pb-1.5" style="background:var(--bg); border-color:var(--border);">
     <div class="max-w-[480px] mx-auto w-full">
       <div class="flex items-center justify-between gap-2">
@@ -328,10 +359,10 @@
         </div>
       </div>
 
-      <div class="flex items-center justify-between gap-2 mt-1 pt-1 border-t text-[10px] font-semibold" style="border-color:rgba(255,255,255,0.06); color:var(--muted);">
-        <span id="liveDateClock">14.12.2026 • 19:27</span>
+      <div class="flex items-center justify-between gap-2 mt-1 pt-1 border-t text-[10px] font-semibold" style="border-color:rgba(255,255,255,0.07); color:var(--muted);">
+        <span id="liveDateClock">15.12.2026 • 09:05</span>
         <button onclick="jumpToToday()" class="font-bold cursor-pointer bg-transparent border-0 p-0" style="color:var(--accent);">
-          Обрано: <span id="selectedDateMini">2026-12-14</span>
+          Обрано: <span id="selectedDateMini">2026-12-15</span>
         </button>
       </div>
     </div>
@@ -339,7 +370,7 @@
 
   <main id="appViewport" class="max-w-[480px] mx-auto w-full px-3 pt-2">
 
-    <!-- ==================== 2. SINGLE-VIEWPORT HOME SCREEN ('Головна') ==================== -->
+    <!-- ==================== 2. ГОЛОВНА ('Головна') — ВСЕ В ОДНОМУ ПОЛІ ЗОРУ ==================== -->
     <section id="screen-home" class="screen active">
       <div class="cb-card px-3.5 py-2.5 mb-2">
         <div class="flex items-center justify-between gap-2 mb-1.5">
@@ -373,14 +404,14 @@
         </div>
       </div>
 
-      <!-- 3 Large Full-Width Stacked Cards -->
+      <!-- 3 великі картки на всю ширину -->
       <div class="flex flex-col gap-2 mb-2">
         <button onclick="switchScreen('income')" class="cb-card w-full px-3.5 py-2.5 flex items-center justify-between gap-2.5 text-left cursor-pointer active:scale-[0.99] transition-transform">
           <div class="flex items-center gap-2.5 min-w-0 flex-1">
             <div class="w-9 h-9 rounded-xl flex items-center justify-center text-lg shrink-0" style="background:var(--green-soft); color:var(--green);">💵</div>
             <div class="min-w-0 flex-1">
               <div class="text-[14px] font-extrabold truncate">Cash / Дохід</div>
-              <div id="dashCashSub" class="text-[10px] truncate" style="color:var(--muted);">Головний: 0 • Чайові: 0 • Дод.: 0</div>
+              <div id="dashCashSub" class="text-[10px] truncate" style="color:var(--muted);">Основний: 0 • Чайові: 0 • Дод.: 0</div>
             </div>
           </div>
           <div class="flex items-center gap-1 shrink-0">
@@ -418,7 +449,7 @@
         </button>
       </div>
 
-      <!-- Microphone & Command Input Bar immediately visible without scrolling -->
+      <!-- Рядок мікрофона та голосового вводу в одному полі зору -->
       <div class="cb-card p-2">
         <div class="flex items-stretch gap-1.5 w-full">
           <button id="quickMicBtn" onclick="startVoiceCommand()" class="w-10 h-10 rounded-xl border flex items-center justify-center text-base shrink-0 cursor-pointer" style="background:var(--amber-soft); border-color:var(--amber); color:var(--amber);" title="Голосовий ввід">🎤</button>
@@ -429,7 +460,7 @@
       </div>
     </section>
 
-    <!-- ==================== 3. 'CASH / ДОХІД' SCREEN ==================== -->
+    <!-- ==================== 3. CASH / ДОХІД ==================== -->
     <section id="screen-income" class="screen">
       <div class="cb-card p-3.5 mb-3">
         <div class="flex items-center justify-between gap-2 mb-3">
@@ -441,7 +472,7 @@
         <div class="grid grid-cols-3 gap-2">
           <button onclick="openIncomeAddModal('main')" class="cb-subcard py-3.5 px-2 flex flex-col items-center justify-center text-center gap-1.5 cursor-pointer">
             <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-xl" style="background:var(--green-soft); color:var(--green);">💵</div>
-            <div class="text-[11px] font-extrabold leading-tight">Головний дохід</div>
+            <div class="text-[11px] font-extrabold leading-tight">Основний дохід</div>
             <div id="incCardMainVal" class="text-xs font-bold" style="color:var(--green);">0 PLN</div>
           </button>
 
@@ -463,12 +494,12 @@
         <div class="text-xs font-bold uppercase tracking-wider mb-1.5" style="color:var(--muted);">Загальний дохід за день (<span class="sel-date-lbl"></span>)</div>
         <div id="incTotalDayBig" class="text-[32px] font-black tracking-tight mb-2" style="color:var(--green);">0 PLN</div>
         <div id="incBreakdownLine" class="text-xs font-bold" style="color:var(--muted);">
-          Головний: 0 PLN • Чайові: 0 PLN • Додатковий: 0 PLN
+          Основний: 0 PLN • Чайові: 0 PLN • Додатковий: 0 PLN
         </div>
       </div>
     </section>
 
-    <!-- ==================== 4. 'EXPENSES / ВИТРАТИ' SCREEN ==================== -->
+    <!-- ==================== 4. EXPENSES / ВИТРАТИ ==================== -->
     <section id="screen-expenses" class="screen">
       <div class="cb-card p-3.5 mb-3">
         <div class="flex items-center justify-between gap-2 mb-1.5">
@@ -481,19 +512,19 @@
         </div>
       </div>
 
-      <!-- Debts & Credits -->
+      <!-- Борги та кредити (старт від 0 + дата наступного платежу + дострокове погашення) -->
       <div class="cb-card p-3.5 mb-3" style="border:1.5px solid var(--red);">
         <div class="flex items-center justify-between gap-2 mb-2.5">
-          <span class="text-[11px] font-extrabold uppercase tracking-wider" style="color:var(--red);">🏦 Банки та борги / кредити</span>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider" style="color:var(--red);">🏦 Борги та кредити</span>
           <button onclick="openDebtModal(null)" class="rounded-full px-3 py-1 text-xs font-bold border cursor-pointer" style="background:var(--accent-soft); border-color:var(--accent); color:var(--accent);">+ Борг / Кредит</button>
         </div>
         <div id="debtsListMount"></div>
       </div>
 
-      <!-- Family & Expense Categories -->
+      <!-- Родина та категорії витрат -->
       <div id="expenseCategoriesRender"></div>
 
-      <!-- Daily Expense Log -->
+      <!-- Усі витрати за день -->
       <div class="cb-card p-3.5 mb-3">
         <div class="flex items-center justify-between gap-2 mb-2">
           <span class="text-[11px] font-extrabold uppercase tracking-wider" style="color:var(--muted);">Усі витрати за день</span>
@@ -503,9 +534,8 @@
       </div>
     </section>
 
-    <!-- ==================== 5. 'ПРОГНОЗИ' (FORECASTS) SCREEN — NEW 5TH TAB ==================== -->
+    <!-- ==================== 5. ПРОГНОЗИ ('Прогнози') ==================== -->
     <section id="screen-forecasts" class="screen">
-      <!-- Top Daily Forecast Goal Ring & 3 Mini-Rings -->
       <div class="cb-card p-3.5 mb-3">
         <div class="flex items-center justify-between gap-2 mb-2.5">
           <span class="text-[11px] font-extrabold uppercase tracking-wider" style="color:var(--muted);">🎯 Прогноз на сьогодні (<span class="sel-date-lbl"></span>)</span>
@@ -513,7 +543,6 @@
         </div>
 
         <div class="grid grid-cols-[126px_minmax(0,1fr)] gap-3 items-center mb-3">
-          <!-- Main Daily Goal Progress Ring -->
           <div class="flex flex-col items-center">
             <div class="relative w-[122px] h-[122px] flex items-center justify-center">
               <svg class="w-[122px] h-[122px] -rotate-90" viewBox="0 0 122 122">
@@ -530,7 +559,6 @@
             </div>
           </div>
 
-          <!-- Right Side: Earned Today vs Target & Free Surplus ("Собі") -->
           <div class="flex flex-col gap-1.5 min-w-0">
             <div class="cb-subcard px-3 py-2 flex items-center justify-between gap-2">
               <span class="text-[11px] font-bold" style="color:var(--muted);">Зароблено сьогодні:</span>
@@ -549,7 +577,6 @@
           </div>
         </div>
 
-        <!-- 3 Mini-Rings for Breakdown: Envelopes, Debts, Daily Forecasted Expenses -->
         <div class="grid grid-cols-3 gap-2 pt-2.5 border-t" style="border-color:var(--border);">
           <div class="cb-subcard p-2 flex flex-col items-center text-center">
             <div class="relative w-12 h-12 flex items-center justify-center mb-1">
@@ -589,7 +616,7 @@
         </div>
       </div>
 
-      <!-- Custom 'Щоденні прогнозовані витрати' Block (Fuel, Cigarettes, Coffee, etc.) -->
+      <!-- Щоденні прогнозовані витрати -->
       <div class="cb-card p-3.5 mb-3">
         <div class="flex items-center justify-between gap-2 mb-2">
           <div>
@@ -599,7 +626,6 @@
           <button onclick="openForecastExpModal(null)" class="rounded-full px-3 py-1 text-xs font-bold border shrink-0 cursor-pointer" style="background:var(--amber-soft); border-color:var(--amber); color:var(--amber);">+ Стаття</button>
         </div>
 
-        <!-- Quick Presets for One-Tap Addition -->
         <div class="flex flex-wrap gap-1.5 mb-2.5">
           <button type="button" onclick="quickAddDailyForecastPreset('Заправка / Авто', 60)" class="rounded-full px-2.5 py-1 text-[10px] font-bold border cursor-pointer" style="background:var(--surface-2); border-color:var(--border); color:var(--text);">+ ⛽ Заправка</button>
           <button type="button" onclick="quickAddDailyForecastPreset('Сигарети', 20)" class="rounded-full px-2.5 py-1 text-[10px] font-bold border cursor-pointer" style="background:var(--surface-2); border-color:var(--border); color:var(--text);">+ 🚬 Сигарети</button>
@@ -614,7 +640,7 @@
         </div>
       </div>
 
-      <!-- Priority Roadmap: Envelopes + Debts with Target Dates & Daily Amounts -->
+      <!-- Черга пріоритетів (Конверти + Борги) -->
       <div class="cb-card p-3.5 mb-3">
         <div class="flex items-center justify-between gap-2 mb-2.5">
           <span class="text-[11px] font-extrabold uppercase tracking-wider" style="color:var(--muted);">📋 Куди і скільки відкладати (за пріоритетом)</span>
@@ -624,7 +650,7 @@
       </div>
     </section>
 
-    <!-- ==================== 6. 'ENVELOPES / КОНВЕРТИ' SCREEN ==================== -->
+    <!-- ==================== 6. ENVELOPES / КОНВЕРТИ ==================== -->
     <section id="screen-envelopes" class="screen">
       <div class="cb-card p-3.5 mb-3">
         <div class="flex items-center justify-between gap-2 mb-2.5">
@@ -651,10 +677,8 @@
 
         <div id="envManualControls" class="hidden cb-subcard p-2.5">
           <div class="text-[11px] font-bold mb-2" style="color:var(--muted);">Оберіть конверт і суму для вкладення:</div>
-          <div class="grid grid-cols-[1.2fr_0.8fr] gap-2 mb-2">
-            <select id="manualEnvPick" class="cb-inp mb-0"></select>
-            <input type="number" step="0.01" id="manualEnvAmt" class="cb-inp mb-0" placeholder="Сума" />
-          </div>
+          <div id="manualEnvPills" class="flex flex-wrap gap-1.5 mb-2"></div>
+          <input type="number" step="0.01" id="manualEnvAmt" class="cb-inp mb-2" placeholder="Сума вкладення" />
           <label class="flex items-center gap-2 text-[11px] font-semibold mb-2.5 cursor-pointer" style="color:var(--text);">
             <input type="checkbox" id="manualDeductFromDay" checked style="width:16px; height:16px; accent-color:var(--accent);" />
             <span>Взяти з доступного залишку дня</span>
@@ -672,7 +696,7 @@
       </div>
     </section>
 
-    <!-- ==================== 7. 'КАЛЕНДАР' SCREEN ==================== -->
+    <!-- ==================== 7. КАЛЕНДАР ('Календар') ==================== -->
     <section id="screen-calendar" class="screen">
       <div class="cb-card p-3.5 mb-3">
         <div class="flex items-center justify-between gap-2 mb-2.5">
@@ -690,23 +714,53 @@
       </div>
     </section>
 
-    <!-- ==================== 8. 'АНАЛІТИКА' SCREEN ==================== -->
+    <!-- ==================== 8. ІНТЕРАКТИВНА АНАЛІТИКА ('Аналітика') ==================== -->
     <section id="screen-analytics" class="screen">
-      <div class="grid grid-cols-3 gap-1.5 mb-3">
-        <button id="ap-day" onclick="setAnalyticsPeriod('day')" class="cb-pill">День</button>
-        <button id="ap-week" onclick="setAnalyticsPeriod('week')" class="cb-pill">Тиждень</button>
-        <button id="ap-month" onclick="setAnalyticsPeriod('month')" class="cb-pill active">Місяць</button>
+      <!-- Голосовий та текстовий пошук по ВСІХ колонках та коментарях -->
+      <div class="cb-card p-3 mb-2.5">
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider" style="color:var(--accent);">🎤 Пошук по всіх колонках і коментарях</span>
+          <span id="anaSearchPeriodHint" class="text-[10px] font-bold" style="color:var(--muted);">За місяць</span>
+        </div>
+        <div class="flex items-stretch gap-1.5 w-full">
+          <button id="anaMicBtn" onclick="startAnalyticsVoiceSearch(false)" class="w-10 h-10 rounded-xl border flex items-center justify-center text-base shrink-0 cursor-pointer" style="background:var(--amber-soft); border-color:var(--amber); color:var(--amber);" title="Голосовий пошук">🎤</button>
+          <div class="relative flex-1 min-w-0">
+            <input type="text" id="anaSearchInput" class="cb-inp h-10 pr-8 text-xs"
+                   placeholder="Напр.: скільки Ілля з'їв хот-догів за місяць, паливо, карате..."
+                   oninput="handleAnalyticsSearchInput(this.value)"
+                   onkeydown="if(event.key==='Enter') handleAnalyticsSearchInput(this.value)" />
+            <button id="anaSearchClearBtn" onclick="clearAnalyticsSearch()" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full text-xs font-extrabold border-0 cursor-pointer" style="background:var(--surface-2); color:var(--muted);">×</button>
+          </div>
+        </div>
+        <div id="anaQuickChipsMount" class="flex flex-wrap gap-1.5 mt-2"></div>
       </div>
 
+      <!-- Блок миттєвих результатів голосового/текстового пошуку -->
+      <div id="anaGlobalSearchResultsCard" class="hidden cb-card p-3.5 mb-3" style="border:1.5px solid var(--accent);"></div>
+
+      <!-- 4 режими періоду: Щодня, Щотижня, Щомісяця, За період -->
+      <div class="grid grid-cols-4 gap-1 mb-2.5">
+        <button id="ap-day" onclick="setAnalyticsPeriod('day')" class="cb-pill text-[10px] px-1">Щодня</button>
+        <button id="ap-week" onclick="setAnalyticsPeriod('week')" class="cb-pill text-[10px] px-1">Щотижня</button>
+        <button id="ap-month" onclick="setAnalyticsPeriod('month')" class="cb-pill active text-[10px] px-1">Щомісяця</button>
+        <button id="ap-custom" onclick="setAnalyticsPeriod('custom')" class="cb-pill text-[10px] px-1">За період</button>
+      </div>
+
+      <!-- Панель вибору дати / тижня / місяця / діапазону -->
+      <div id="anaControlsMount" class="cb-card p-3 mb-3"></div>
+
+      <!-- Основна картка: Діаграма + Клікабельні категорії для відкриття повної сторінки категорії -->
       <div class="cb-card p-3.5 mb-3">
         <div class="flex items-center justify-between gap-2 mb-2">
           <span class="text-[11px] font-extrabold uppercase tracking-wider" style="color:var(--muted);">🍩 Витрати за категоріями</span>
-          <span id="anaPeriodChip" class="rounded-full px-2.5 py-0.5 text-xs font-bold border" style="background:var(--surface-2); border-color:var(--border);">Місяць</span>
+          <span id="anaPeriodChip" class="rounded-full px-2.5 py-0.5 text-[10px] font-bold border" style="background:var(--surface-2); border-color:var(--border);">Щомісяця</span>
         </div>
+        <div class="text-[11px] text-center font-semibold mb-1" style="color:var(--muted);">Натисніть на категорію, щоб відкрити повний список дій</div>
         <div id="donutChartMount" class="flex justify-center my-2"></div>
-        <div id="donutLegendMount"></div>
+        <div id="donutLegendMount" class="flex flex-col gap-2"></div>
       </div>
 
+      <!-- Графік динаміки доходів і витрат -->
       <div class="cb-card p-3.5 mb-3">
         <div class="flex items-center justify-between gap-2 mb-2">
           <span class="text-[11px] font-extrabold uppercase tracking-wider" style="color:var(--muted);">📈 Динаміка доходів і витрат</span>
@@ -721,7 +775,74 @@
 
   </main>
 
-  <!-- ==================== LIGHT 'АРКУШ ДНЯ' MODAL ==================== -->
+  <!-- ==================== ПОВНОЕКРАННИЙ ЛИСТ КАТЕГОРІЇ ВСЕРЕДИНІ CASHBOX (ЯК У КАЛЕНДАРІ) ==================== -->
+  <div id="categoryDetailOverlay" class="cat-sheet-overlay" onclick="if(event.target===this) closeCategoryDetailSheet()">
+    <div id="catDetailPanel" class="cat-sheet-panel" onclick="event.stopPropagation()">
+      <!-- Кольорова верхня шапка категорії з кнопкою ‹ Аналітика -->
+      <div id="catDetailHeader" class="px-4 pt-3 pb-3 border-b shrink-0" style="border-color:var(--border);">
+        <div class="w-9 h-1 rounded-full mx-auto mb-2.5" style="background:var(--border);"></div>
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <button onclick="closeCategoryDetailSheet()" class="rounded-full px-3.5 py-1.5 text-xs font-extrabold border cursor-pointer flex items-center gap-1" style="background:var(--surface-2); border-color:var(--border); color:var(--text);">
+            <span>‹</span>
+            <span>Аналітика</span>
+          </button>
+          <span id="catDetailTotalPill" class="rounded-full px-3 py-1 text-sm font-black border">0 PLN</span>
+        </div>
+
+        <div class="flex items-center gap-2.5 mb-2.5">
+          <span id="catDetailDot" class="w-4 h-4 rounded-full shrink-0"></span>
+          <h2 id="catDetailName" class="text-lg font-black truncate m-0">Категорія</h2>
+        </div>
+
+        <!-- 3 режими всередині категорії: Тиждень, Місяць, За період -->
+        <div class="grid grid-cols-3 gap-1.5">
+          <button id="cds-week" onclick="setCatSheetPeriod('week')" class="cb-pill text-xs">Тиждень</button>
+          <button id="cds-month" onclick="setCatSheetPeriod('month')" class="cb-pill active text-xs">Місяць</button>
+          <button id="cds-custom" onclick="setCatSheetPeriod('custom')" class="cb-pill text-xs">За період</button>
+        </div>
+
+        <!-- Навігаційні кнопки Попередній / Наступний (для Тижня та Місяця) або вибір дат (для За період) -->
+        <div id="catSheetNavMount" class="mt-2.5"></div>
+      </div>
+
+      <!-- Прокручувана область великих зручних карток дій і підсумків -->
+      <div class="flex-1 overflow-y-auto px-3.5 pt-3 pb-8">
+        <!-- Голосовий та текстовий пошук всередині категорії -->
+        <div class="cb-card p-3 mb-3">
+          <div class="flex items-stretch gap-1.5 w-full">
+            <button id="catDetailMicBtn" onclick="startAnalyticsVoiceSearch(true)" class="w-10 h-10 rounded-xl border flex items-center justify-center text-base shrink-0 cursor-pointer" style="background:var(--amber-soft); border-color:var(--amber); color:var(--amber);" title="Голосовий пошук">🎤</button>
+            <div class="relative flex-1 min-w-0">
+              <input type="text" id="catDetailSearchInput" class="cb-inp h-10 pr-8 text-xs"
+                     placeholder="Знайти в цій категорії: паливо, ремонт, заміна масла..."
+                     oninput="handleCatDetailSearchInput(this.value)"
+                     onkeydown="if(event.key==='Enter') handleCatDetailSearchInput(this.value)" />
+              <button id="catDetailSearchClearBtn" onclick="clearCatDetailSearch()" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full text-xs font-extrabold border-0 cursor-pointer" style="background:var(--surface-2); color:var(--muted);">×</button>
+            </div>
+          </div>
+          <div id="catDetailSubChipsMount" class="flex flex-wrap gap-1.5 mt-2"></div>
+        </div>
+
+        <!-- Аналітика підпунктів (Паливо, Запчастини, Заміна масла / Ілля карате, хот-доги) -->
+        <div class="cb-card p-3.5 mb-3">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider" style="color:var(--muted);">📊 Розбивка по підпунктах</span>
+            <span id="catDetailCountBadge" class="rounded-full px-2.5 py-0.5 text-[11px] font-extrabold border" style="background:var(--surface-2); border-color:var(--border);">0 дій</span>
+          </div>
+          <div id="catDetailSubtotalsMount"></div>
+        </div>
+
+        <!-- Повний перелік витрат за обраний тиждень / місяць / період великим шрифтом -->
+        <div class="cb-card p-3.5">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider" style="color:var(--muted);">🧾 Перелік усіх витрат та дат</span>
+          </div>
+          <div id="catDetailListMount"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== СВІТЛИЙ 'АРКУШ ДНЯ' В КАЛЕНДАРІ ==================== -->
   <div id="daySheetModal" class="sheet-modal-bg" onclick="if(event.target===this) closeDaySheet()">
     <div id="paperSheetBox" class="paper-sheet" onclick="event.stopPropagation()">
       <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b" style="border-color:#e2e8f0;">
@@ -733,11 +854,11 @@
       </div>
 
       <div class="grid grid-cols-2 gap-2 mb-2.5">
-        <button type="button" onclick="shiftDaySheetDate(-1)" class="day-step-prev min-h-[38px] rounded-xl text-xs font-extrabold cursor-pointer flex items-center justify-center gap-1.5">
+        <button type="button" onclick="shiftDaySheetDate(-1)" class="step-btn-prev min-h-[38px] rounded-xl text-xs font-extrabold cursor-pointer flex items-center justify-center gap-1.5">
           <span>◀</span>
           <span>Попередній день</span>
         </button>
-        <button type="button" onclick="shiftDaySheetDate(1)" class="day-step-next min-h-[38px] rounded-xl text-xs font-extrabold cursor-pointer flex items-center justify-center gap-1.5">
+        <button type="button" onclick="shiftDaySheetDate(1)" class="step-btn-next min-h-[38px] rounded-xl text-xs font-extrabold cursor-pointer flex items-center justify-center gap-1.5">
           <span>Наступний день</span>
           <span>▶</span>
         </button>
@@ -745,7 +866,7 @@
 
       <div class="grid grid-cols-3 gap-1.5 mb-3">
         <div class="bg-white border border-slate-300 rounded-xl p-2 min-w-0">
-          <span class="text-[10px] font-bold text-slate-500 block">Головний дохід</span>
+          <span class="text-[10px] font-bold text-slate-500 block">Основний дохід</span>
           <span id="paperMainInc" class="text-[13px] font-extrabold block truncate mt-0.5" style="color:#16a34a;">0 PLN</span>
         </div>
         <div class="bg-white border border-slate-300 rounded-xl p-2 min-w-0">
@@ -782,7 +903,7 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: ADD / EDIT DAILY FORECASTED EXPENSE ==================== -->
+  <!-- ==================== МОДАЛКА: ЩОДЕННА ПРОГНОЗОВАНА ВИТРАТА ==================== -->
   <div id="forecastExpModal" class="modal-bg" onclick="if(event.target===this) closeModal('forecastExpModal')">
     <div class="modal-sheet">
       <div class="w-9 h-1 rounded-full mx-auto mb-3" style="background:var(--border);"></div>
@@ -806,7 +927,7 @@
     </div>
   </div>
 
-  <!-- ==================== SETTINGS / НАЛАШТУВАННЯ MODAL ==================== -->
+  <!-- ==================== НАЛАШТУВАННЯ ==================== -->
   <div id="settingsModal" class="modal-bg" onclick="if(event.target===this) closeModal('settingsModal')">
     <div class="modal-sheet">
       <div class="w-9 h-1 rounded-full mx-auto mb-3" style="background:var(--border);"></div>
@@ -817,9 +938,9 @@
 
       <label class="block text-xs font-semibold mb-1" style="color:var(--muted);">Тема оформлення</label>
       <div class="grid grid-cols-3 gap-1.5 mb-3">
-        <button id="th-muted" onclick="setTheme('muted')" class="cb-pill">Пригнічена</button>
+        <button id="th-navy" onclick="setTheme('navy')" class="cb-pill">Темно-синя</button>
         <button id="th-vibrant" onclick="setTheme('vibrant')" class="cb-pill">Кольорова</button>
-        <button id="th-dark" onclick="setTheme('dark')" class="cb-pill">Темна</button>
+        <button id="th-graphite" onclick="setTheme('graphite')" class="cb-pill">Графіт</button>
       </div>
 
       <label class="block text-xs font-semibold mb-1" style="color:var(--muted);">Валюта</label>
@@ -907,7 +1028,7 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: ADD INCOME ==================== -->
+  <!-- ==================== МОДАЛКА: ДОДАТИ ДОХІД ==================== -->
   <div id="incomeAddModal" class="modal-bg" onclick="if(event.target===this) closeModal('incomeAddModal')">
     <div class="modal-sheet">
       <div class="w-9 h-1 rounded-full mx-auto mb-3" style="background:var(--border);"></div>
@@ -916,7 +1037,7 @@
         <button onclick="closeModal('incomeAddModal')" class="rounded-full w-8 h-8 text-sm font-bold border cursor-pointer" style="background:var(--surface-2); border-color:var(--border);">×</button>
       </div>
       <div class="grid grid-cols-3 gap-1.5 mb-2.5">
-        <button id="incKind-main" onclick="setIncomeKind('main')" class="cb-pill active">Головний</button>
+        <button id="incKind-main" onclick="setIncomeKind('main')" class="cb-pill active">Основний</button>
         <button id="incKind-tips" onclick="setIncomeKind('tips')" class="cb-pill">Чайові</button>
         <button id="incKind-extra" onclick="setIncomeKind('extra')" class="cb-pill">Додатковий</button>
       </div>
@@ -928,7 +1049,7 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: ADD / EDIT DEBT ==================== -->
+  <!-- ==================== МОДАЛКА: БОРГ / КРЕДИТ ==================== -->
   <div id="debtModal" class="modal-bg" onclick="if(event.target===this) closeModal('debtModal')">
     <div class="modal-sheet">
       <div class="w-9 h-1 rounded-full mx-auto mb-3" style="background:var(--border);"></div>
@@ -963,7 +1084,7 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: EARLY DEBT REPAYMENT ==================== -->
+  <!-- ==================== МОДАЛКА: ДОСТРОКОВЕ ПОГАШЕННЯ ==================== -->
   <div id="earlyRepayModal" class="modal-bg" onclick="if(event.target===this) closeModal('earlyRepayModal')">
     <div class="modal-sheet">
       <div class="w-9 h-1 rounded-full mx-auto mb-3" style="background:var(--border);"></div>
@@ -991,7 +1112,7 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: ADD EXPENSE ==================== -->
+  <!-- ==================== МОДАЛКА: ДОДАТИ ВИТРАТУ ==================== -->
   <div id="expAddModal" class="modal-bg" onclick="if(event.target===this) closeModal('expAddModal')">
     <div class="modal-sheet">
       <div class="w-9 h-1 rounded-full mx-auto mb-3" style="background:var(--border);"></div>
@@ -1003,13 +1124,13 @@
       <div id="expSubPills" class="flex flex-wrap gap-1.5 mb-2.5"></div>
       <label class="block text-xs font-semibold mb-1" style="color:var(--muted);">Сума (<span class="curr-txt">PLN</span>)</label>
       <input type="number" step="0.01" id="expAmtInp" class="cb-inp mb-2.5" placeholder="0" onkeydown="if(event.key==='Enter') submitExpAddModal()" />
-      <label class="block text-xs font-semibold mb-1" style="color:var(--muted);">Коментар / примітка (необов'язково)</label>
-      <input type="text" id="expNoteInp" class="cb-inp mb-3" placeholder="Напр.: харчування, паливо..." onkeydown="if(event.key==='Enter') submitExpAddModal()" />
+      <label class="block text-xs font-semibold mb-1" style="color:var(--muted);">На що саме / коментар (напр.: паливо, заміна масла, карате, хот-дог)</label>
+      <input type="text" id="expNoteInp" class="cb-inp mb-3" placeholder="Впишіть деталь для аналітики..." onkeydown="if(event.key==='Enter') submitExpAddModal()" />
       <button onclick="submitExpAddModal()" class="cb-btn-primary">Додати витрату</button>
     </div>
   </div>
 
-  <!-- ==================== MODAL: EDIT PERSON / SUB-COLUMN ==================== -->
+  <!-- ==================== МОДАЛКА: РЕДАГУВАТИ ОСОБУ / СТАТТЮ ==================== -->
   <div id="subColModal" class="modal-bg" onclick="if(event.target===this) closeModal('subColModal')">
     <div class="modal-sheet">
       <div class="w-9 h-1 rounded-full mx-auto mb-3" style="background:var(--border);"></div>
@@ -1023,7 +1144,7 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: EDIT CATEGORY ==================== -->
+  <!-- ==================== МОДАЛКА: РЕДАГУВАТИ КАТЕГОРІЮ ==================== -->
   <div id="catEditModal" class="modal-bg" onclick="if(event.target===this) closeModal('catEditModal')">
     <div class="modal-sheet">
       <div class="w-9 h-1 rounded-full mx-auto mb-3" style="background:var(--border);"></div>
@@ -1038,12 +1159,12 @@
         <input type="text" id="catEditSubsInp" class="cb-inp mb-2.5" placeholder="Напр.: Ілля, Дружина" />
       </div>
       <label class="block text-xs font-semibold mb-1" style="color:var(--muted);">Колір для аналітики</label>
-      <input type="color" id="catEditColorInp" class="cb-inp mb-3" value="#3b82f6" style="height:42px; padding:3px;" />
+      <input type="color" id="catEditColorInp" class="cb-inp mb-3" value="#60a5fa" style="height:42px; padding:3px;" />
       <div id="catEditActions"></div>
     </div>
   </div>
 
-  <!-- ==================== MODAL: ENVELOPE OPERATIONS ==================== -->
+  <!-- ==================== МОДАЛКА: ОПЕРАЦІЇ З КОНВЕРТОМ ==================== -->
   <div id="envOpModal" class="modal-bg" onclick="if(event.target===this) closeModal('envOpModal')">
     <div class="modal-sheet">
       <div class="w-9 h-1 rounded-full mx-auto mb-3" style="background:var(--border);"></div>
@@ -1061,7 +1182,7 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: CREATE / EDIT ENVELOPE ==================== -->
+  <!-- ==================== МОДАЛКА: СТВОРИТИ / РЕДАГУВАТИ КОНВЕРТ ==================== -->
   <div id="envEditModal" class="modal-bg" onclick="if(event.target===this) closeModal('envEditModal')">
     <div class="modal-sheet">
       <div class="w-9 h-1 rounded-full mx-auto mb-3" style="background:var(--border);"></div>
@@ -1099,7 +1220,7 @@
     </div>
   </div>
 
-  <!-- ==================== 5-TAB BOTTOM NAVIGATION BAR ==================== -->
+  <!-- ==================== НИЖНЯ ПАНЕЛЬ НАВІГАЦІЇ (5 ВКЛАДОК) ==================== -->
   <nav class="fixed bottom-0 left-0 right-0 z-40 border-t px-1 pt-1 pb-1.5" style="background:var(--bg); border-color:var(--border);">
     <div class="max-w-[480px] mx-auto grid grid-cols-5 gap-0.5 items-center justify-items-center">
       <button id="dock-home" onclick="switchScreen('home')" class="dock-item active flex flex-col items-center gap-0.5 bg-transparent border-0 text-[9px] font-bold cursor-pointer p-0.5 min-w-0" style="color:var(--muted);">
@@ -1130,12 +1251,13 @@
   </nav>
 
   <script>
-    const STORAGE_KEY = 'cashbox_v25_data';
+    const STORAGE_KEY = 'cashbox_v28_data';
     const COMPAT_KEYS = [
+      'cashbox_data_v1', 'cashbox_v27_data', 'cashbox_v26_data', 'cashbox_v25_data',
       'cashbox_v24_data', 'cashbox_v23_data', 'cashbox_v22_data', 'cashbox_v21_data',
-      'cashbox_v20_data', 'cashbox_v19_data', 'cashbox_v18_data', 'cashbox_v17_data',
-      'cashbox_v16_data', 'cashbox_v16', 'cashbox_v15_data', 'cashbox_v15',
-      'programator_v14_data', 'programator_v14', 'programator_v13_data',
+      'cashbox_v20_state', 'cashbox_v20_data', 'cashbox_v19_data', 'cashbox_v18_data',
+      'cashbox_v17_data', 'cashbox_v16_data', 'cashbox_v16', 'cashbox_v15_data',
+      'cashbox_v15', 'programator_v14_data', 'programator_v14', 'programator_v13_data',
       'programator_v12_data', 'programator_v11_data', 'programator_v10_data',
       'programator_v9_data', 'programator_v9_state', 'programator_v8_state', 'programator_data'
     ];
@@ -1168,7 +1290,7 @@
         id: 'cat_family',
         name: 'Родина та близькі',
         isFamily: true,
-        color: '#8b5cf6',
+        color: '#a78bfa',
         keywords: ['родин', 'сім'],
         subs: ['Ілля', 'Дружина']
       },
@@ -1176,31 +1298,31 @@
         id: 'cat_auto',
         name: 'Автомобіль',
         isFamily: false,
-        color: '#ef4444',
-        keywords: ['авто', 'машин', 'палив', 'бензин', 'дизел', 'газ', 'мийк', 'ремонт', 'сто'],
-        subs: ['Паливо', 'Ремонт', 'Мийка']
-      },
-      {
-        id: 'cat_home',
-        name: 'Дім',
-        isFamily: false,
-        color: '#3b82f6',
-        keywords: ['дім', 'дом', 'квартир', 'оренд', 'комунал', 'побут'],
-        subs: ['Квартира', 'Комуналка', 'Побут']
+        color: '#f87171',
+        keywords: ['авто', 'машин', 'палив', 'бензин', 'дизел', 'газ', 'мийк', 'ремонт', 'запчаст', 'масл', 'сто'],
+        subs: ['Паливо', 'Запчастини', 'Заміна масла', 'Ремонт', 'Мийка']
       },
       {
         id: 'cat_food',
         name: 'Харчування',
         isFamily: false,
-        color: '#10b981',
+        color: '#34d399',
         keywords: ['харчув', 'їжа', 'продукт', 'магазин', 'кава', 'обід'],
         subs: ['Продукти', 'Кава / Обід']
+      },
+      {
+        id: 'cat_home',
+        name: 'Дім',
+        isFamily: false,
+        color: '#60a5fa',
+        keywords: ['дім', 'дом', 'квартир', 'оренд', 'комунал', 'побут'],
+        subs: ['Квартира', 'Комуналка', 'Побут']
       },
       {
         id: 'cat_other',
         name: 'Інше',
         isFamily: false,
-        color: '#f59e0b',
+        color: '#fbbf24',
         keywords: ['зв\'язок', 'аптек', 'інш'],
         subs: ['Зв\'язок', 'Інше']
       }
@@ -1218,6 +1340,12 @@
       return `${d}.${m}.${y}`;
     }
 
+    function formatShortDate(iso) {
+      if (!iso || iso.length < 10) return '';
+      const [, m, d] = iso.split('-');
+      return `${d}.${m}`;
+    }
+
     function daysBetweenISO(fromISO, toISO) {
       if (!fromISO || !toISO) return null;
       const a = new Date(fromISO + 'T12:00:00');
@@ -1228,7 +1356,7 @@
     function createDefaultState() {
       return {
         settings: {
-          theme: 'muted',
+          theme: 'navy',
           currency: 'PLN',
           primaryFreq: 'daily',
           primaryPlannedAmount: 450,
@@ -1273,7 +1401,7 @@
         const p = JSON.parse(raw);
 
         if (p.settings) {
-          base.settings.theme = ['muted', 'vibrant', 'dark'].includes(p.settings.theme) ? p.settings.theme : 'muted';
+          base.settings.theme = ['navy', 'vibrant', 'graphite'].includes(p.settings.theme) ? p.settings.theme : 'navy';
           base.settings.currency = p.settings.currency || 'PLN';
           base.settings.workDays = Math.max(1, parseInt(p.settings.workDays) || 26);
           base.settings.selfPercent = Math.max(0, Math.min(90, parseFloat(p.settings.selfPercent) || 10));
@@ -1387,7 +1515,6 @@
     let currentScreen = 'home';
     let selectedDate = getISO(0);
     let calCursor = new Date();
-    let anaPeriod = 'month';
     let incKind = 'main';
     let activeExpCatId = 'cat_family';
     let selectedExpSub = '';
@@ -1403,13 +1530,32 @@
     let editingForecastExpId = null;
     let extraSectionExpanded = false;
     let envDistMode = 'auto';
+    let selectedManualEnvId = null;
     let resetConfirmArmed = false;
+
+    // Стан розділу Аналітика
+    let anaPeriod = 'month';
+    let anaRefDate = getISO(0);
+    let anaCustomFrom = getISO(-6);
+    let anaCustomTo = getISO(0);
+    let anaSelectedCatId = 'all';
+    let anaSubKeyword = '';
+    let anaSearchQuery = '';
+
+    // Стан повноекранного листа категорії всередині CashBox
+    let sheetCatId = 'cat_auto';
+    let sheetPeriod = 'month';
+    let sheetRefDate = getISO(0);
+    let sheetCustomFrom = getISO(-29);
+    let sheetCustomTo = getISO(0);
+    let sheetSearchQuery = '';
 
     function curr() { return state.settings.currency || 'PLN'; }
 
-    // ==================== TOUCH SWIPE NAVIGATION ACROSS ALL 5 TABS ====================
-    function isAnyModalOpen() {
+    // ==================== СВАЙПИ МІЖ 5 ВКЛАДКАМИ ТА ВСЕРЕДИНІ ЛИСТІВ ====================
+    function isAnyOverlayOpen() {
       if (document.getElementById('daySheetModal').classList.contains('open')) return true;
+      if (document.getElementById('categoryDetailOverlay').classList.contains('open')) return true;
       const modals = document.querySelectorAll('.modal-bg');
       for (const m of modals) {
         if (m.classList.contains('open')) return true;
@@ -1426,7 +1572,7 @@
         if (e.touches.length !== 1) { validStart = false; return; }
         const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
         if (['input', 'textarea', 'select'].includes(tag)) { validStart = false; return; }
-        if (isAnyModalOpen()) { validStart = false; return; }
+        if (isAnyOverlayOpen()) { validStart = false; return; }
         startX = e.touches[0].clientX;
         startY = e.touches[0].clientY;
         validStart = true;
@@ -1435,7 +1581,7 @@
       document.addEventListener('touchend', (e) => {
         if (!validStart || e.changedTouches.length !== 1) return;
         validStart = false;
-        if (isAnyModalOpen()) return;
+        if (isAnyOverlayOpen()) return;
 
         const dx = e.changedTouches[0].clientX - startX;
         const dy = e.changedTouches[0].clientY - startY;
@@ -1450,7 +1596,7 @@
           if (nextIdx !== idx) switchScreen(TAB_ORDER[nextIdx]);
         } else {
           if (SUB_TAB_PARENT[currentScreen]) {
-            switchScreen('home');
+            switchScreen(SUB_TAB_PARENT[currentScreen]);
           } else {
             const prevIdx = Math.max(0, idx - 1);
             if (prevIdx !== idx) switchScreen(TAB_ORDER[prevIdx]);
@@ -1458,11 +1604,9 @@
         }
       }, { passive: true });
 
+      // Свайп у світлому Аркуші дня Календаря
       const paperBox = document.getElementById('paperSheetBox');
-      let pStartX = 0;
-      let pStartY = 0;
-      let pValid = false;
-
+      let pStartX = 0, pStartY = 0, pValid = false;
       paperBox.addEventListener('touchstart', (e) => {
         if (e.touches.length !== 1) { pValid = false; return; }
         const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
@@ -1471,7 +1615,6 @@
         pStartY = e.touches[0].clientY;
         pValid = true;
       }, { passive: true });
-
       paperBox.addEventListener('touchend', (e) => {
         if (!pValid || e.changedTouches.length !== 1) return;
         pValid = false;
@@ -1481,9 +1624,30 @@
         if (dx < 0) shiftDaySheetDate(1);
         else shiftDaySheetDate(-1);
       }, { passive: true });
+
+      // Свайп вправо в листі категорії повертає до Аналітики
+      const catPanel = document.getElementById('catDetailPanel');
+      let cStartX = 0, cStartY = 0, cValid = false;
+      catPanel.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) { cValid = false; return; }
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (['input', 'textarea', 'select'].includes(tag)) { cValid = false; return; }
+        cStartX = e.touches[0].clientX;
+        cStartY = e.touches[0].clientY;
+        cValid = true;
+      }, { passive: true });
+      catPanel.addEventListener('touchend', (e) => {
+        if (!cValid || e.changedTouches.length !== 1) return;
+        cValid = false;
+        const dx = e.changedTouches[0].clientX - cStartX;
+        const dy = e.changedTouches[0].clientY - cStartY;
+        if (dx > 65 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          closeCategoryDetailSheet();
+        }
+      }, { passive: true });
     }
 
-    // ==================== FORECASTING, ENVELOPES & DEBTS MATH ====================
+    // ==================== МАТЕМАТИКА ПРОГНОЗІВ, КОНВЕРТІВ ТА БОРГІВ ====================
     function getSortedEnvelopes() {
       return state.envelopes.slice().sort((a, b) => {
         const pa = parseInt(a.priority) || 99;
@@ -1566,7 +1730,7 @@
       };
     }
 
-    // ==================== CLOCK, THEME, CURRENCY ====================
+    // ==================== ГОДИННИК, ТЕМИ, ВАЛЮТА ====================
     function updateClockLine() {
       const now = new Date();
       const dd = String(now.getDate()).padStart(2, '0');
@@ -1582,7 +1746,7 @@
 
     function applyTheme(t) {
       document.documentElement.setAttribute('data-theme', t);
-      ['muted', 'vibrant', 'dark'].forEach(k => {
+      ['navy', 'vibrant', 'graphite'].forEach(k => {
         const b = document.getElementById('th-' + k);
         if (b) b.classList.toggle('active', k === t);
       });
@@ -1741,7 +1905,7 @@
       return isLightPaper ? '#0f172a' : 'var(--text)';
     }
 
-    // ==================== 2. RENDER SINGLE-VIEWPORT HOME SCREEN ====================
+    // ==================== 2. ГОЛОВНИЙ ЕКРАН ====================
     function renderHome() {
       const c = curr();
       syncCurrencyUI();
@@ -1816,7 +1980,7 @@
 
       document.getElementById('dashCashVal').textContent = `${Math.round(totalInc)} ${c}`;
       document.getElementById('dashCashSub').textContent =
-        `Головний: ${Math.round(mainInc)} • Чайові: ${Math.round(tipsInc)} • Дод.: ${Math.round(extraInc)}`;
+        `Основний: ${Math.round(mainInc)} • Чайові: ${Math.round(tipsInc)} • Дод.: ${Math.round(extraInc)}`;
 
       document.getElementById('dashExpVal').textContent = `${Math.round(spent)} ${c}`;
       const totalDebts = state.debts.reduce((s, d) => s + (parseFloat(d.totalDebt) || 0), 0);
@@ -1829,7 +1993,7 @@
       document.getElementById('dashEnvSub').textContent = `${state.envelopes.length} конвертів • За пріоритетом`;
     }
 
-    // ==================== 3. 'CASH / ДОХІД' SCREEN ====================
+    // ==================== 3. CASH / ДОХІД ====================
     function renderIncomeScreen() {
       const c = curr();
       const day = getDay(selectedDate);
@@ -1846,7 +2010,7 @@
 
       document.getElementById('incTotalDayBig').textContent = `${totalDay} ${c}`;
       document.getElementById('incBreakdownLine').textContent =
-        `Головний: ${mainVal} ${c} • Чайові: ${tipsVal} ${c} • Додатковий: ${extraVal} ${c}`;
+        `Основний: ${mainVal} ${c} • Чайові: ${tipsVal} ${c} • Додатковий: ${extraVal} ${c}`;
     }
 
     function openIncomeAddModal(defaultKind = 'main') {
@@ -1876,7 +2040,7 @@
     function recordIncomeEntry(dateStr, kind, amount, noteText = '') {
       const day = getDay(dateStr);
       const c = curr();
-      let title = 'Головний дохід';
+      let title = 'Основний дохід';
       if (kind === 'tips') {
         day.tips = (parseFloat(day.tips) || 0) + amount;
         title = 'Чайові';
@@ -1885,7 +2049,7 @@
         title = 'Додатковий дохід';
       } else {
         day.mainIncome = (parseFloat(day.mainIncome) || 0) + amount;
-        title = 'Головний дохід';
+        title = 'Основний дохід';
       }
 
       day.logs.unshift({
@@ -1900,7 +2064,7 @@
       saveState();
     }
 
-    // ==================== 4. 'EXPENSES / ВИТРАТИ' SCREEN ====================
+    // ==================== 4. EXPENSES / ВИТРАТИ ====================
     function renderExpensesScreen() {
       const c = curr();
       const day = getDay(selectedDate);
@@ -2295,7 +2459,7 @@
         const c = state.categories.find(x => x.id === catId);
         document.getElementById('catEditTitle').textContent = '✏️ Редагувати категорію';
         document.getElementById('catEditNameInp').value = c.name;
-        document.getElementById('catEditColorInp').value = c.color || '#3b82f6';
+        document.getElementById('catEditColorInp').value = c.color || '#60a5fa';
         subsWrap.style.display = 'none';
         if (!c.isFamily && state.categories.length > 1) {
           actionsMount.innerHTML = `
@@ -2320,7 +2484,7 @@
 
     function saveCatEditModal() {
       const name = document.getElementById('catEditNameInp').value.trim();
-      const color = document.getElementById('catEditColorInp').value || '#3b82f6';
+      const color = document.getElementById('catEditColorInp').value || '#60a5fa';
       if (!name) return;
       if (editingCatId) {
         const c = state.categories.find(x => x.id === editingCatId);
@@ -2343,7 +2507,7 @@
       renderAll();
     }
 
-    // ==================== 5. 'ПРОГНОЗИ' (FORECASTS) SCREEN ====================
+    // ==================== 5. ПРОГНОЗИ ====================
     function renderForecastsScreen() {
       const c = curr();
       document.querySelectorAll('.sel-date-lbl').forEach(el => { el.textContent = selectedDate; });
@@ -2377,7 +2541,6 @@
 
       document.getElementById('fcFreeSelfVal').textContent = `${Math.round(fc.surplusSelf)} ${c}`;
 
-      // Main 3-segment target composition ring (circumference = 2 * PI * 49 = 307.88)
       const circ = 307.88;
       const arcE = document.getElementById('fcRingEnv');
       const arcD = document.getElementById('fcRingDebt');
@@ -2402,7 +2565,6 @@
         arcX.setAttribute('stroke-dasharray', `0 ${circ}`);
       }
 
-      // 3 Sub-Rings Values & Progress
       document.getElementById('fcPartEnvVal').textContent = `${Math.round(fc.envDaily)} ${c}/д`;
       document.getElementById('fcPartDebtVal').textContent = `${Math.round(fc.debtDaily)} ${c}/д`;
       document.getElementById('fcPartDailyExpVal').textContent = `${Math.round(fc.dailyExpForecast)} ${c}/д`;
@@ -2415,7 +2577,6 @@
         if (el) el.setAttribute('stroke-dasharray', `${fillSub} ${subCirc}`);
       });
 
-      // Daily Forecasted Expenses List
       const feList = document.getElementById('dailyForecastExpList');
       const items = state.dailyForecastExpenses || [];
       if (!items.length) {
@@ -2439,7 +2600,6 @@
       }
       document.getElementById('dailyForecastExpTotal').textContent = `${Math.round(fc.dailyExpForecast)} ${c} / день`;
 
-      // Priority Roadmap (Debts + Envelopes)
       const roadmap = [];
       state.debts.forEach(d => {
         const rem = Math.max(0, parseFloat(d.totalDebt) || 0);
@@ -2448,14 +2608,12 @@
         const daily = calcDebtDailyNeed(d, selectedDate);
         roadmap.push({
           kind: 'debt',
-          prio: 0,
           title: `🏦 ${d.name}`,
           badge: d.paidCurrent ? 'Сплачено за період' : 'Борг / Кредит',
           badgeColor: d.paidCurrent ? 'var(--green)' : 'var(--purple)',
           dateStr: d.nextPayDate,
           remaining: d.paidCurrent ? 0 : payAmt,
-          dailyNeed: daily,
-          action: () => switchScreen('expenses')
+          dailyNeed: daily
         });
       });
 
@@ -2466,14 +2624,12 @@
         const daily = calcEnvelopeDailyNeed(env, selectedDate);
         roadmap.push({
           kind: 'env',
-          prio: parseInt(env.priority) || 2,
           title: `✉️ ${env.name}`,
           badge: `Пріоритет #${env.priority || 1}`,
           badgeColor: (parseInt(env.priority) || 2) === 1 ? 'var(--amber)' : 'var(--blue)',
           dateStr: env.targetDate,
           remaining: rem,
-          dailyNeed: daily,
-          action: () => openEnvOpModal(env.id)
+          dailyNeed: daily
         });
       });
 
@@ -2505,7 +2661,7 @@
                 <span>${dateText}</span>
                 <span>Залишилось: <strong style="color:var(--text);">${Math.round(item.remaining)} ${c}</strong></span>
               </div>
-              <div class="flex items-center justify-between mt-1 pt-1 border-t text-xs font-extrabold" style="border-color:rgba(255,255,255,0.06);">
+              <div class="flex items-center justify-between mt-1 pt-1 border-t text-xs font-extrabold" style="border-color:rgba(255,255,255,0.08);">
                 <span style="color:var(--muted);">Відкладати щодня:</span>
                 <span style="color:${item.dailyNeed > 0 ? 'var(--green)' : 'var(--muted)'};">${Math.round(item.dailyNeed)} ${c} / день</span>
               </div>
@@ -2599,13 +2755,18 @@
       renderAll();
     }
 
-    // ==================== 6. 'ENVELOPES / КОНВЕРТИ' SCREEN ====================
+    // ==================== 6. ENVELOPES / КОНВЕРТИ ====================
     function setEnvDistMode(mode) {
       envDistMode = mode;
       document.getElementById('envModeAutoBtn').classList.toggle('active', mode === 'auto');
       document.getElementById('envModeManualBtn').classList.toggle('active', mode === 'manual');
       document.getElementById('envAutoControls').classList.toggle('hidden', mode !== 'auto');
       document.getElementById('envManualControls').classList.toggle('hidden', mode !== 'manual');
+    }
+
+    function selectManualEnvelope(envId) {
+      selectedManualEnvId = envId;
+      renderEnvelopesScreen();
     }
 
     function renderEnvelopesScreen() {
@@ -2619,9 +2780,17 @@
         : `Немає вільного залишку дня (0 ${c})`;
 
       const sorted = getSortedEnvelopes();
-      const pick = document.getElementById('manualEnvPick');
-      if (pick) {
-        pick.innerHTML = sorted.map(e => `<option value="${e.id}">#${e.priority || 1} ${e.name}</option>`).join('');
+      if (sorted.length && (!selectedManualEnvId || !sorted.some(e => e.id === selectedManualEnvId))) {
+        selectedManualEnvId = sorted[0].id;
+      }
+
+      const pillsMount = document.getElementById('manualEnvPills');
+      if (pillsMount) {
+        pillsMount.innerHTML = sorted.map(e => `
+          <button type="button" onclick="selectManualEnvelope('${e.id}')" class="cb-pill px-2.5 ${e.id === selectedManualEnvId ? 'active' : ''}">
+            #${e.priority || 1} ${e.name}
+          </button>
+        `).join('');
       }
 
       const grid = document.getElementById('envelopesListGrid');
@@ -2689,10 +2858,9 @@
     }
 
     function executeManualEnvelopeDeposit() {
-      const envId = document.getElementById('manualEnvPick').value;
       const amt = parseFloat(document.getElementById('manualEnvAmt').value);
       const deduct = document.getElementById('manualDeductFromDay').checked;
-      const env = state.envelopes.find(e => e.id === envId);
+      const env = state.envelopes.find(e => e.id === selectedManualEnvId);
       if (!env || !amt || amt <= 0) return;
 
       const c = curr();
@@ -2896,7 +3064,7 @@
       renderAll();
     }
 
-    // ==================== 7. CALENDAR & DAY SHEET ====================
+    // ==================== 7. КАЛЕНДАР ТА 'АРКУШ ДНЯ' ====================
     function shiftCalMonth(delta) {
       calCursor.setMonth(calCursor.getMonth() + delta);
       renderCalendarScreen();
@@ -3140,23 +3308,331 @@
       renderPaperDaySheet();
     }
 
-    // ==================== 8. ANALYTICS ====================
+    // ==================== 8. ІНТЕРАКТИВНА АНАЛІТИКА + ПОВНОЕКРАННИЙ ЛИСТ КАТЕГОРІЇ ====================
+    const SEARCH_SYNONYM_GROUPS = [
+      ['палив', 'заправ', 'бензин', 'дизел', 'газ', 'азс', 'соляр'],
+      ['ремонт', 'сто', 'сервіс', 'майстер'],
+      ['запчаст', 'детал', 'фільтр', 'шин', 'колес', 'гальм'],
+      ['масл', 'заміна масла', 'олив'],
+      ['хот-дог', 'хотдог', 'хот дог', 'хот-догів', 'хотдогів'],
+      ['карате', 'тренуван', 'секц', 'спорт'],
+      ['кава', 'кофе', 'латте', 'капучино', 'чай'],
+      ['харчув', 'продукт', 'їжа', 'магазин', 'супермаркет'],
+      ['комунал', 'світл', 'вода', 'опален', 'інтернет']
+    ];
+
+    function extractSearchTokens(rawQuery) {
+      const stopWords = new Set([
+        'знайди', 'покажи', 'порахуй', 'підрахуй', 'скільки', 'я', 'ми', 'він', 'вона',
+        'витратив', 'витратила', 'витратили', 'потратив', 'потратила', 'пішло', 'грошей', 'гроші',
+        'з\'їв', 'зїв', 'купив', 'купила', 'на', 'за', 'по', 'в', 'у', 'з', 'із', 'для', 'про',
+        'мені', 'будь', 'ласка', 'всі', 'усі', 'дати', 'коли', 'сума', 'загалом', 'всього', 'разів',
+        'місяць', 'тиждень', 'день', 'період', 'цей', 'минулий'
+      ]);
+
+      const cleaned = (rawQuery || '')
+        .toLowerCase()
+        .replace(/[?!.,:;"'()«»]/g, ' ')
+        .trim();
+
+      if (!cleaned) return [];
+
+      const rawWords = cleaned.split(/\s+/).filter(Boolean);
+      const meaningful = rawWords.filter(w => !stopWords.has(w) && w.length >= 2);
+      const tokens = meaningful.length ? meaningful : rawWords;
+
+      return tokens.map(tok => {
+        const stem = tok.length > 4 ? tok.slice(0, -1) : tok;
+        const expanded = new Set([tok, stem]);
+        for (const grp of SEARCH_SYNONYM_GROUPS) {
+          if (grp.some(syn => tok.includes(syn) || syn.includes(stem))) {
+            grp.forEach(syn => expanded.add(syn));
+          }
+        }
+        return Array.from(expanded);
+      });
+    }
+
+    function matchesExpenseQuery(rec, tokenGroups) {
+      if (!tokenGroups || !tokenGroups.length) return true;
+      const haystack = `${rec.catName} ${rec.sub} ${rec.note} ${formatDisplayDate(rec.date)}`.toLowerCase();
+      return tokenGroups.every(variants => variants.some(v => haystack.includes(v)));
+    }
+
+    function collectAllExpenseRecords(dateFilterFn = null) {
+      const fallbackCat = state.categories[state.categories.length - 1];
+      const all = [];
+      const sortedDates = Object.keys(state.days || {}).sort((a, b) => b.localeCompare(a));
+
+      sortedDates.forEach(dStr => {
+        if (dateFilterFn && !dateFilterFn(dStr)) return;
+        const rec = state.days[dStr];
+        if (!rec || !Array.isArray(rec.expenseItems)) return;
+        rec.expenseItems.forEach(it => {
+          const amt = parseFloat(it.amount) || 0;
+          if (amt <= 0) return;
+          const catObj = state.categories.find(x => x.id === it.catId) || fallbackCat;
+          all.push({
+            id: it.id,
+            date: dStr,
+            time: it.time || '',
+            catId: catObj.id,
+            catName: catObj.name,
+            catColor: catObj.color,
+            sub: it.sub || catObj.name,
+            note: (it.note || '').trim(),
+            amount: amt
+          });
+        });
+      });
+      return all;
+    }
+
+    function getTopExpenseSuggestionChips(records, limit = 6) {
+      const freq = {};
+      records.forEach(r => {
+        if (r.sub && r.sub.toLowerCase() !== r.catName.toLowerCase()) {
+          const k = r.sub.trim();
+          freq[k] = (freq[k] || 0) + 1;
+        }
+        if (r.note) {
+          const label = r.note.charAt(0).toUpperCase() + r.note.slice(1);
+          freq[label] = (freq[label] || 0) + 2;
+        }
+      });
+      return Object.entries(freq)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, limit)
+        .map(([label]) => label);
+    }
+
+    function normalizeSubGroupLabel(subName, noteText) {
+      const cleanSub = (subName || '').trim();
+      const cleanNote = (noteText || '').trim();
+      if (!cleanNote) return cleanSub || 'Загальне';
+      const capNote = cleanNote.charAt(0).toUpperCase() + cleanNote.slice(1);
+      if (cleanSub && cleanNote.toLowerCase() !== cleanSub.toLowerCase()) {
+        return `${cleanSub} — ${capNote}`;
+      }
+      return capNote;
+    }
+
+    function startAnalyticsVoiceSearch(isCategorySheet = false) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const btn = document.getElementById(isCategorySheet ? 'catDetailMicBtn' : 'anaMicBtn');
+      const inp = document.getElementById(isCategorySheet ? 'catDetailSearchInput' : 'anaSearchInput');
+
+      if (!SR) {
+        if (inp) inp.focus();
+        return;
+      }
+
+      try {
+        const rec = new SR();
+        rec.lang = 'uk-UA';
+        if (btn) btn.classList.add('mic-listening');
+
+        rec.onresult = ev => {
+          const transcript = ev.results[0][0].transcript || '';
+          if (inp) inp.value = transcript;
+          if (isCategorySheet) {
+            handleCatDetailSearchInput(transcript);
+          } else {
+            handleAnalyticsSearchInput(transcript);
+          }
+        };
+        rec.onerror = () => { if (btn) btn.classList.remove('mic-listening'); };
+        rec.onend = () => { if (btn) btn.classList.remove('mic-listening'); };
+        rec.start();
+      } catch (e) {
+        if (btn) btn.classList.remove('mic-listening');
+      }
+    }
+
+    function handleAnalyticsSearchInput(val) {
+      anaSearchQuery = (val || '').trim();
+      const clearBtn = document.getElementById('anaSearchClearBtn');
+      if (clearBtn) clearBtn.classList.toggle('hidden', !anaSearchQuery);
+      renderAnalyticsGlobalSearch();
+    }
+
+    function applyAnalyticsQuickChip(keyword) {
+      const inp = document.getElementById('anaSearchInput');
+      if (anaSearchQuery.toLowerCase() === keyword.toLowerCase()) {
+        clearAnalyticsSearch();
+        return;
+      }
+      if (inp) inp.value = keyword;
+      handleAnalyticsSearchInput(keyword);
+    }
+
+    function clearAnalyticsSearch() {
+      anaSearchQuery = '';
+      const inp = document.getElementById('anaSearchInput');
+      if (inp) inp.value = '';
+      const clearBtn = document.getElementById('anaSearchClearBtn');
+      if (clearBtn) clearBtn.classList.add('hidden');
+      renderAnalyticsGlobalSearch();
+    }
+
+    function renderAnalyticsGlobalSearch() {
+      const card = document.getElementById('anaGlobalSearchResultsCard');
+      if (!card) return;
+
+      if (!anaSearchQuery) {
+        card.classList.add('hidden');
+        card.innerHTML = '';
+        return;
+      }
+
+      const c = curr();
+      const lowerQ = anaSearchQuery.toLowerCase();
+      const tokenGroups = extractSearchTokens(anaSearchQuery);
+
+      // Якщо користувач сказав "за місяць", "за тиждень" чи "за весь час", підлаштовуємо діапазон пошуку
+      let dateFilter = null;
+      let scopeLabel = 'За весь час';
+      if (lowerQ.includes('місяц')) {
+        const ym = anaRefDate.slice(0, 7);
+        dateFilter = (d) => d.startsWith(ym);
+        scopeLabel = `Місяць (${ym})`;
+      } else if (lowerQ.includes('тижд')) {
+        const { start, end } = getWeekBounds(anaRefDate);
+        dateFilter = (d) => d >= start && d <= end;
+        scopeLabel = `Тиждень (${formatShortDate(start)}–${formatShortDate(end)})`;
+      } else {
+        const rangeDates = getAnalyticsRangeDates();
+        const setDates = new Set(rangeDates);
+        dateFilter = (d) => setDates.has(d);
+        scopeLabel = document.getElementById('anaPeriodChip')?.textContent || 'Обраний період';
+      }
+
+      let matched = collectAllExpenseRecords(dateFilter).filter(r => matchesExpenseQuery(r, tokenGroups));
+      // Якщо в поточному періоді порожньо — шукаємо по всій історії, щоб користувач одразу бачив результат
+      if (!matched.length) {
+        matched = collectAllExpenseRecords(null).filter(r => matchesExpenseQuery(r, tokenGroups));
+        if (matched.length) scopeLabel = 'За весь час';
+      }
+
+      const totalSum = matched.reduce((s, r) => s + r.amount, 0);
+
+      card.classList.remove('hidden');
+      if (!matched.length) {
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <strong class="text-xs font-extrabold">🔍 Запит: «${anaSearchQuery}»</strong>
+            <button onclick="clearAnalyticsSearch()" class="text-xs font-bold bg-transparent border-0 cursor-pointer" style="color:var(--muted);">Закрити ×</button>
+          </div>
+          <div class="text-xs" style="color:var(--muted);">Записів за цим запитом не знайдено.</div>
+        `;
+        return;
+      }
+
+      card.innerHTML = `
+        <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b" style="border-color:var(--border);">
+          <div class="min-w-0">
+            <div class="text-[11px] font-extrabold uppercase" style="color:var(--accent);">🔍 Знайдено: ${matched.length} зап. • ${scopeLabel}</div>
+            <div class="text-xs font-bold truncate" style="color:var(--muted);">«${anaSearchQuery}»</div>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="text-base font-black" style="color:var(--green);">${Math.round(totalSum)} ${c}</div>
+            <button onclick="clearAnalyticsSearch()" class="text-[10px] font-bold bg-transparent border-0 p-0 cursor-pointer" style="color:var(--muted);">Очистити ×</button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5 max-h-[260px] overflow-y-auto">
+          ${matched.map(rec => `
+            <div onclick="openCategoryDetailSheet('${rec.catId}')" class="flex items-center justify-between gap-2 py-2 px-2.5 rounded-xl border cursor-pointer" style="background:${rec.catColor}14; border-color:${rec.catColor}45;">
+              <div class="min-w-0 flex-1 break-words">
+                <div class="text-xs font-extrabold" style="color:${rec.catColor};">
+                  📅 ${formatDisplayDate(rec.date)} • ${rec.sub}${rec.note ? ` — ${rec.note}` : ''}
+                </div>
+                <div class="text-[10px]" style="color:var(--muted);">${rec.catName} ${rec.time ? `• ${rec.time}` : ''}</div>
+              </div>
+              <strong class="text-xs whitespace-nowrap shrink-0" style="color:${rec.catColor};">−${Math.round(rec.amount)} ${c}</strong>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
     function setAnalyticsPeriod(p) {
       anaPeriod = p;
-      ['day', 'week', 'month'].forEach(k => {
-        document.getElementById('ap-' + k).classList.toggle('active', k === p);
+      ['day', 'week', 'month', 'custom'].forEach(k => {
+        const btn = document.getElementById('ap-' + k);
+        if (btn) btn.classList.toggle('active', k === p);
       });
       renderAnalyticsScreen();
     }
 
+    function shiftAnalyticsRef(delta) {
+      if (anaPeriod === 'day') {
+        anaRefDate = getISO(delta, anaRefDate);
+      } else if (anaPeriod === 'week') {
+        anaRefDate = getISO(delta * 7, anaRefDate);
+      } else if (anaPeriod === 'month') {
+        const d = new Date(anaRefDate + 'T12:00:00');
+        d.setMonth(d.getMonth() + delta);
+        anaRefDate = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-01`;
+      }
+      renderAnalyticsScreen();
+    }
+
+    function setCustomAnaFrom(val) {
+      if (!val) return;
+      anaCustomFrom = val;
+      if (anaCustomFrom > anaCustomTo) anaCustomTo = anaCustomFrom;
+      renderAnalyticsScreen();
+    }
+
+    function setCustomAnaTo(val) {
+      if (!val) return;
+      anaCustomTo = val;
+      if (anaCustomTo < anaCustomFrom) anaCustomFrom = anaCustomTo;
+      renderAnalyticsScreen();
+    }
+
+    function setAnaSelectedCategory(catId) {
+      anaSelectedCatId = catId;
+      anaSubKeyword = '';
+      renderAnalyticsScreen();
+    }
+
+    function setAnaSubKeyword(kw) {
+      anaSubKeyword = (anaSubKeyword === kw) ? '' : kw;
+      renderAnalyticsScreen();
+    }
+
+    function getWeekBounds(iso) {
+      const d = new Date(iso + 'T12:00:00');
+      const dow = (d.getDay() + 6) % 7;
+      const mon = new Date(d);
+      mon.setDate(d.getDate() - dow);
+      const sun = new Date(mon);
+      sun.setDate(mon.getDate() + 6);
+      const toISO = (obj) => `${obj.getFullYear()}-${String(obj.getMonth() + 1).padStart(2, '0')}-${String(obj.getDate()).padStart(2, '0')}`;
+      return { start: toISO(mon), end: toISO(sun) };
+    }
+
     function getAnalyticsRangeDates() {
-      if (anaPeriod === 'day') return [selectedDate];
+      if (anaPeriod === 'day') {
+        return [anaRefDate];
+      }
       if (anaPeriod === 'week') {
+        const { start } = getWeekBounds(anaRefDate);
         const arr = [];
-        for (let i = 6; i >= 0; i--) arr.push(getISO(-i, selectedDate));
+        for (let i = 0; i < 7; i++) arr.push(getISO(i, start));
         return arr;
       }
-      const ym = selectedDate.slice(0, 7);
+      if (anaPeriod === 'custom') {
+        const start = anaCustomFrom <= anaCustomTo ? anaCustomFrom : anaCustomTo;
+        const end = anaCustomFrom <= anaCustomTo ? anaCustomTo : anaCustomFrom;
+        const diff = Math.min(366, Math.max(0, daysBetweenISO(start, end) || 0));
+        const arr = [];
+        for (let i = 0; i <= diff; i++) arr.push(getISO(i, start));
+        return arr;
+      }
+      const ym = anaRefDate.slice(0, 7);
       const [y, m] = ym.split('-').map(Number);
       const cnt = new Date(y, m, 0).getDate();
       const arr = [];
@@ -3164,31 +3640,190 @@
       return arr;
     }
 
+    function renderAnalyticsControls(allRecords) {
+      const mount = document.getElementById('anaControlsMount');
+
+      if (anaPeriod === 'day') {
+        const dObj = new Date(anaRefDate + 'T12:00:00');
+        const wd = WEEKDAYS_FULL[dObj.getDay()] || '';
+        mount.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" onclick="shiftAnalyticsRef(-1)" class="step-btn-prev px-3 h-9 rounded-xl text-xs font-extrabold cursor-pointer">◀</button>
+            <div class="text-center min-w-0 flex-1">
+              <div class="text-xs font-extrabold">${formatDisplayDate(anaRefDate)}</div>
+              <div class="text-[10px] font-semibold" style="color:var(--muted);">${wd}</div>
+            </div>
+            <button type="button" onclick="shiftAnalyticsRef(1)" class="step-btn-next px-3 h-9 rounded-xl text-xs font-extrabold cursor-pointer">▶</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (anaPeriod === 'week') {
+        const { start, end } = getWeekBounds(anaRefDate);
+        mount.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" onclick="shiftAnalyticsRef(-1)" class="step-btn-prev px-3 h-9 rounded-xl text-xs font-extrabold cursor-pointer">◀</button>
+            <div class="text-center min-w-0 flex-1">
+              <div class="text-xs font-extrabold">${formatShortDate(start)} — ${formatDisplayDate(end)}</div>
+              <div class="text-[10px] font-semibold" style="color:var(--muted);">Обраний тиждень</div>
+            </div>
+            <button type="button" onclick="shiftAnalyticsRef(1)" class="step-btn-next px-3 h-9 rounded-xl text-xs font-extrabold cursor-pointer">▶</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (anaPeriod === 'month') {
+        const months = ['Січень','Лютий','Березень','Квітень','Травень','Червень','Липень','Серпень','Вересень','Жовтень','Листопад','Грудень'];
+        const [y, m] = anaRefDate.slice(0, 7).split('-').map(Number);
+        mount.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" onclick="shiftAnalyticsRef(-1)" class="step-btn-prev px-3 h-9 rounded-xl text-xs font-extrabold cursor-pointer">◀</button>
+            <div class="text-center min-w-0 flex-1">
+              <div class="text-xs font-extrabold">${months[(m || 1) - 1]} ${y}</div>
+              <div class="text-[10px] font-semibold" style="color:var(--muted);">Зведення за місяць</div>
+            </div>
+            <button type="button" onclick="shiftAnalyticsRef(1)" class="step-btn-next px-3 h-9 rounded-xl text-xs font-extrabold cursor-pointer">▶</button>
+          </div>
+        `;
+        return;
+      }
+
+      const subKeywordsSet = new Set();
+      allRecords.forEach(r => {
+        if (anaSelectedCatId === 'all' || r.catId === anaSelectedCatId) {
+          if (r.sub) subKeywordsSet.add(r.sub);
+          if (r.note) subKeywordsSet.add(r.note.charAt(0).toUpperCase() + r.note.slice(1));
+        }
+      });
+      const subKeywords = Array.from(subKeywordsSet).slice(0, 10);
+
+      mount.innerHTML = `
+        <div class="text-[11px] font-extrabold uppercase tracking-wider mb-2" style="color:var(--accent);">🗓️ Вибраний період та колонка</div>
+        <div class="grid grid-cols-2 gap-2 mb-2.5">
+          <div>
+            <label class="block text-[10px] font-bold mb-1" style="color:var(--muted);">Від дати</label>
+            <input type="date" value="${anaCustomFrom}" onchange="setCustomAnaFrom(this.value)" class="cb-inp text-xs min-h-[38px]" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold mb-1" style="color:var(--muted);">До дати</label>
+            <input type="date" value="${anaCustomTo}" onchange="setCustomAnaTo(this.value)" class="cb-inp text-xs min-h-[38px]" />
+          </div>
+        </div>
+
+        <label class="block text-[10px] font-bold mb-1" style="color:var(--muted);">Колонка / категорія:</label>
+        <div class="flex flex-wrap gap-1.5 mb-2">
+          <button type="button" onclick="setAnaSelectedCategory('all')" class="cb-pill px-2.5 min-h-[32px] text-[11px] ${anaSelectedCatId === 'all' ? 'active' : ''}">Усі колонки</button>
+          ${state.categories.map(cat => `
+            <button type="button" onclick="setAnaSelectedCategory('${cat.id}')" class="cb-pill px-2.5 min-h-[32px] text-[11px]"
+              style="${anaSelectedCatId === cat.id ? `background:${cat.color}24; border-color:${cat.color}; color:${cat.color};` : ''}">
+              ${cat.name}
+            </button>
+          `).join('')}
+        </div>
+
+        ${subKeywords.length ? `
+          <label class="block text-[10px] font-bold mb-1" style="color:var(--muted);">Уточнити підрозділ / примітку:</label>
+          <div class="flex flex-wrap gap-1">
+            ${subKeywords.map(kw => `
+              <button type="button" onclick="setAnaSubKeyword('${kw.replace(/'/g, "\\'")}')" class="rounded-full px-2.5 py-1 text-[10px] font-bold border cursor-pointer"
+                style="${anaSubKeyword === kw ? 'background:var(--accent-soft); border-color:var(--accent); color:var(--accent);' : 'background:var(--surface-2); border-color:var(--border); color:var(--muted);'}">
+                ${kw}
+              </button>
+            `).join('')}
+          </div>
+        ` : ''}
+      `;
+    }
+
     function renderAnalyticsScreen() {
       const c = curr();
-      const labels = { day: `День (${selectedDate})`, week: '7 днів', month: `Місяць (${selectedDate.slice(0, 7)})` };
-      document.getElementById('anaPeriodChip').textContent = labels[anaPeriod];
+      const periodBadges = {
+        day: `Щодня (${formatShortDate(anaRefDate)})`,
+        week: 'Щотижня',
+        month: `Щомісяця (${anaRefDate.slice(0, 7)})`,
+        custom: `${formatShortDate(anaCustomFrom)} – ${formatShortDate(anaCustomTo)}`
+      };
+      document.getElementById('anaPeriodChip').textContent = periodBadges[anaPeriod];
+      document.getElementById('anaSearchPeriodHint').textContent = periodBadges[anaPeriod];
+
+      const globalRecords = collectAllExpenseRecords();
+      const topChips = getTopExpenseSuggestionChips(globalRecords, 6);
+      const chipsMount = document.getElementById('anaQuickChipsMount');
+      if (chipsMount) {
+        chipsMount.innerHTML = topChips.map(kw => `
+          <button type="button" onclick="applyAnalyticsQuickChip('${kw.replace(/'/g, "\\'")}')" class="rounded-full px-2.5 py-1 text-[10px] font-bold border cursor-pointer"
+            style="${anaSearchQuery.toLowerCase() === kw.toLowerCase() ? 'background:var(--accent-soft); border-color:var(--accent); color:var(--accent);' : 'background:var(--surface-2); border-color:var(--border); color:var(--muted);'}">
+            ${kw}
+          </button>
+        `).join('');
+      }
+      renderAnalyticsGlobalSearch();
 
       const dates = getAnalyticsRangeDates();
-      const catSums = {};
-      state.categories.forEach(cat => { catSums[cat.id] = 0; });
+      const fallbackCat = state.categories[state.categories.length - 1];
 
-      let totalSpent = 0;
+      const allRecords = [];
       dates.forEach(dStr => {
         const rec = state.days[dStr];
         if (!rec || !Array.isArray(rec.expenseItems)) return;
         rec.expenseItems.forEach(it => {
-          const v = parseFloat(it.amount) || 0;
-          const targetId = catSums[it.catId] !== undefined ? it.catId : state.categories[state.categories.length - 1].id;
-          catSums[targetId] = (catSums[targetId] || 0) + v;
-          totalSpent += v;
+          const amt = parseFloat(it.amount) || 0;
+          if (amt <= 0) return;
+          const catObj = state.categories.find(x => x.id === it.catId) || fallbackCat;
+          allRecords.push({
+            id: it.id,
+            date: dStr,
+            time: it.time || '',
+            catId: catObj.id,
+            catName: catObj.name,
+            catColor: catObj.color,
+            sub: it.sub || catObj.name,
+            note: (it.note || '').trim(),
+            amount: amt
+          });
         });
       });
 
-      const list = state.categories.map(cat => ({
+      renderAnalyticsControls(allRecords);
+
+      const filteredRecords = allRecords.filter(r => {
+        if (anaPeriod === 'custom') {
+          if (anaSelectedCatId !== 'all' && r.catId !== anaSelectedCatId) return false;
+          if (anaSubKeyword) {
+            const needle = anaSubKeyword.toLowerCase();
+            const hay = `${r.sub} ${r.note}`.toLowerCase();
+            if (!hay.includes(needle)) return false;
+          }
+        }
+        return true;
+      });
+
+      const catSums = {};
+      const catRecordsMap = {};
+      state.categories.forEach(cat => {
+        catSums[cat.id] = 0;
+        catRecordsMap[cat.id] = [];
+      });
+
+      let totalSpent = 0;
+      filteredRecords.forEach(r => {
+        catSums[r.catId] = (catSums[r.catId] || 0) + r.amount;
+        catRecordsMap[r.catId].push(r);
+        totalSpent += r.amount;
+      });
+
+      const catsToShow = (anaPeriod === 'custom' && anaSelectedCatId !== 'all')
+        ? state.categories.filter(x => x.id === anaSelectedCatId)
+        : state.categories;
+
+      const list = catsToShow.map(cat => ({
+        id: cat.id,
         name: cat.name,
         color: cat.color,
-        amount: catSums[cat.id] || 0
+        amount: catSums[cat.id] || 0,
+        records: catRecordsMap[cat.id] || []
       })).sort((a, b) => b.amount - a.amount);
 
       const r = 62;
@@ -3200,39 +3835,51 @@
         list.forEach(item => {
           if (item.amount <= 0) return;
           const dash = (item.amount / totalSpent) * circ;
-          arcs += `<circle cx="86" cy="86" r="${r}" fill="transparent" stroke="${item.color}" stroke-width="22" stroke-dasharray="${dash} ${circ - dash}" stroke-dashoffset="${-offset}" />`;
+          arcs += `<circle cx="86" cy="86" r="${r}" fill="transparent" stroke="${item.color}" stroke-width="22" stroke-dasharray="${dash} ${circ - dash}" stroke-dashoffset="${-offset}" style="cursor:pointer;" onclick="openCategoryDetailSheet('${item.id}')" />`;
           offset += dash;
         });
       } else {
         arcs = `<circle cx="86" cy="86" r="${r}" fill="transparent" stroke="var(--surface-2)" stroke-width="22" />`;
       }
 
+      const centerLabel = (anaPeriod === 'custom' && anaSelectedCatId !== 'all')
+        ? (catsToShow[0]?.name || 'ВИТРАЧЕНО').toUpperCase().slice(0, 14)
+        : 'ВИТРАЧЕНО';
+
       document.getElementById('donutChartMount').innerHTML = `
         <svg width="172" height="172" viewBox="0 0 172 172">
           <g transform="rotate(-90 86 86)">${arcs}</g>
-          <text x="86" y="81" text-anchor="middle" fill="var(--muted)" font-size="10" font-weight="600">ВИТРАЧЕНО</text>
-          <text x="86" y="100" text-anchor="middle" fill="var(--text)" font-size="15" font-weight="800">${Math.round(totalSpent)} ${c}</text>
+          <text x="86" y="81" text-anchor="middle" fill="var(--muted)" font-size="9" font-weight="700">${centerLabel}</text>
+          <text x="86" y="100" text-anchor="middle" fill="var(--text)" font-size="15" font-weight="900">${Math.round(totalSpent)} ${c}</text>
         </svg>
       `;
 
+      // Кожна категорія відкриває повноекранний лист категорії всередині CashBox
       document.getElementById('donutLegendMount').innerHTML = list.map(item => {
         const pct = totalSpent > 0 ? Math.round((item.amount / totalSpent) * 100) : 0;
+        const countTxt = item.records.length ? ` • ${item.records.length} зап.` : '';
+
         return `
-          <div class="flex items-center justify-between gap-2 py-2 border-b last:border-b-0 text-xs" style="border-color:var(--border);">
-            <div class="flex items-center gap-2 font-bold">
-              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${item.color};"></span>
-              <span>${item.name}</span>
+          <button type="button" onclick="openCategoryDetailSheet('${item.id}')"
+                  class="w-full rounded-2xl p-3.5 border text-left cursor-pointer active:scale-[0.99] transition-all flex items-center justify-between gap-2.5"
+                  style="background:var(--surface-2); border-color:var(--border);">
+            <div class="flex items-center gap-3 min-w-0 flex-1">
+              <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background:${item.color};"></span>
+              <div class="min-w-0 flex-1">
+                <div class="text-sm font-extrabold truncate" style="color:${item.color};">${item.name}</div>
+                <div class="text-[11px]" style="color:var(--muted);">${pct}% від витрат${countTxt}</div>
+              </div>
             </div>
-            <div>
-              <strong>${Math.round(item.amount)} ${c}</strong>
-              <span class="text-[11px] ml-1" style="color:var(--muted);">(${pct}%)</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <strong class="text-sm font-black" style="color:${item.amount > 0 ? item.color : 'var(--muted)'};">${Math.round(item.amount)} ${c}</strong>
+              <span class="text-base font-extrabold" style="color:${item.color};">›</span>
             </div>
-          </div>
+          </button>
         `;
       }).join('');
 
       const trendDates = anaPeriod === 'day'
-        ? [getISO(-4, selectedDate), getISO(-3, selectedDate), getISO(-2, selectedDate), getISO(-1, selectedDate), selectedDate]
+        ? [getISO(-4, anaRefDate), getISO(-3, anaRefDate), getISO(-2, anaRefDate), getISO(-1, anaRefDate), anaRefDate]
         : dates;
 
       const incSeries = trendDates.map(d => getDayTotalIncome(d));
@@ -3273,7 +3920,262 @@
       `;
     }
 
-    // ==================== SETTINGS / НАЛАШТУВАННЯ ====================
+    // ==================== ПОВНОЕКРАННИЙ ЛИСТ КАТЕГОРІЇ (ТИЖДЕНЬ / МІСЯЦЬ / ЗА ПЕРІОД + КНОПКИ ПОПЕРЕДНІЙ / НАСТУПНИЙ) ====================
+    function openCategoryDetailSheet(catId) {
+      sheetCatId = catId;
+      sheetSearchQuery = '';
+      sheetRefDate = anaRefDate || selectedDate;
+
+      if (anaPeriod === 'week') {
+        sheetPeriod = 'week';
+      } else if (anaPeriod === 'custom') {
+        sheetPeriod = 'custom';
+        sheetCustomFrom = anaCustomFrom;
+        sheetCustomTo = anaCustomTo;
+      } else {
+        sheetPeriod = 'month';
+      }
+
+      const inp = document.getElementById('catDetailSearchInput');
+      if (inp) inp.value = '';
+      const clearBtn = document.getElementById('catDetailSearchClearBtn');
+      if (clearBtn) clearBtn.classList.add('hidden');
+
+      renderCategoryDetailSheet();
+      document.getElementById('categoryDetailOverlay').classList.add('open');
+    }
+
+    function closeCategoryDetailSheet() {
+      document.getElementById('categoryDetailOverlay').classList.remove('open');
+    }
+
+    function setCatSheetPeriod(p) {
+      sheetPeriod = p;
+      renderCategoryDetailSheet();
+    }
+
+    function shiftCatSheetRange(delta) {
+      if (sheetPeriod === 'week') {
+        sheetRefDate = getISO(delta * 7, sheetRefDate);
+      } else if (sheetPeriod === 'month') {
+        const d = new Date(sheetRefDate + 'T12:00:00');
+        d.setMonth(d.getMonth() + delta);
+        sheetRefDate = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-01`;
+      }
+      renderCategoryDetailSheet();
+    }
+
+    function setCatSheetCustomFrom(val) {
+      if (!val) return;
+      sheetCustomFrom = val;
+      if (sheetCustomFrom > sheetCustomTo) sheetCustomTo = sheetCustomFrom;
+      renderCategoryDetailSheet();
+    }
+
+    function setCatSheetCustomTo(val) {
+      if (!val) return;
+      sheetCustomTo = val;
+      if (sheetCustomTo < sheetCustomFrom) sheetCustomFrom = sheetCustomTo;
+      renderCategoryDetailSheet();
+    }
+
+    function handleCatDetailSearchInput(val) {
+      sheetSearchQuery = (val || '').trim();
+      const clearBtn = document.getElementById('catDetailSearchClearBtn');
+      if (clearBtn) clearBtn.classList.toggle('hidden', !sheetSearchQuery);
+      renderCategoryDetailSheet();
+    }
+
+    function applyCatDetailSubChip(label) {
+      const inp = document.getElementById('catDetailSearchInput');
+      if (sheetSearchQuery.toLowerCase() === label.toLowerCase()) {
+        clearCatDetailSearch();
+        return;
+      }
+      if (inp) inp.value = label;
+      handleCatDetailSearchInput(label);
+    }
+
+    function clearCatDetailSearch() {
+      sheetSearchQuery = '';
+      const inp = document.getElementById('catDetailSearchInput');
+      if (inp) inp.value = '';
+      const clearBtn = document.getElementById('catDetailSearchClearBtn');
+      if (clearBtn) clearBtn.classList.add('hidden');
+      renderCategoryDetailSheet();
+    }
+
+    function renderCategoryDetailSheet() {
+      const c = curr();
+      const cat = state.categories.find(x => x.id === sheetCatId) || state.categories[0];
+      const catColor = cat.color || '#f87171';
+
+      const header = document.getElementById('catDetailHeader');
+      header.style.background = `linear-gradient(165deg, ${catColor}22, var(--surface) 75%)`;
+      header.style.borderColor = `${catColor}55`;
+
+      document.getElementById('catDetailDot').style.background = catColor;
+      document.getElementById('catDetailName').textContent = cat.name;
+      document.getElementById('catDetailName').style.color = catColor;
+
+      // Підсвітка активної вкладки періоду всередині листа
+      ['week', 'month', 'custom'].forEach(k => {
+        const btn = document.getElementById('cds-' + k);
+        if (!btn) return;
+        const isAct = k === sheetPeriod;
+        btn.classList.toggle('active', isAct);
+        if (isAct) {
+          btn.style.background = `${catColor}26`;
+          btn.style.borderColor = catColor;
+          btn.style.color = catColor;
+        } else {
+          btn.style.background = 'var(--surface-2)';
+          btn.style.borderColor = 'var(--border)';
+          btn.style.color = 'var(--muted)';
+        }
+      });
+
+      // Навігація: Попередній/Наступний тиждень, Попередній/Наступний місяць або вибір дат За період
+      const navMount = document.getElementById('catSheetNavMount');
+      let dateFilterFn = null;
+
+      if (sheetPeriod === 'week') {
+        const { start, end } = getWeekBounds(sheetRefDate);
+        dateFilterFn = (d) => d >= start && d <= end;
+        navMount.innerHTML = `
+          <div class="text-center text-xs font-extrabold mb-2" style="color:var(--text);">
+            Тиждень: ${formatDisplayDate(start)} — ${formatDisplayDate(end)}
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="shiftCatSheetRange(-1)" class="step-btn-prev min-h-[38px] rounded-xl text-xs font-extrabold cursor-pointer flex items-center justify-center gap-1">
+              <span>◀</span>
+              <span>Попередній тиждень</span>
+            </button>
+            <button type="button" onclick="shiftCatSheetRange(1)" class="step-btn-next min-h-[38px] rounded-xl text-xs font-extrabold cursor-pointer flex items-center justify-center gap-1">
+              <span>Наступний тиждень</span>
+              <span>▶</span>
+            </button>
+          </div>
+        `;
+      } else if (sheetPeriod === 'month') {
+        const months = ['Січень','Лютий','Березень','Квітень','Травень','Червень','Липень','Серпень','Вересень','Жовтень','Листопад','Грудень'];
+        const ym = sheetRefDate.slice(0, 7);
+        const [y, m] = ym.split('-').map(Number);
+        dateFilterFn = (d) => d.startsWith(ym);
+        navMount.innerHTML = `
+          <div class="text-center text-xs font-extrabold mb-2" style="color:var(--text);">
+            Місяць: ${months[(m || 1) - 1]} ${y}
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="shiftCatSheetRange(-1)" class="step-btn-prev min-h-[38px] rounded-xl text-xs font-extrabold cursor-pointer flex items-center justify-center gap-1">
+              <span>◀</span>
+              <span>Попередній місяць</span>
+            </button>
+            <button type="button" onclick="shiftCatSheetRange(1)" class="step-btn-next min-h-[38px] rounded-xl text-xs font-extrabold cursor-pointer flex items-center justify-center gap-1">
+              <span>Наступний місяць</span>
+              <span>▶</span>
+            </button>
+          </div>
+        `;
+      } else {
+        const s = sheetCustomFrom <= sheetCustomTo ? sheetCustomFrom : sheetCustomTo;
+        const e = sheetCustomFrom <= sheetCustomTo ? sheetCustomTo : sheetCustomFrom;
+        dateFilterFn = (d) => d >= s && d <= e;
+        navMount.innerHTML = `
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[10px] font-bold mb-1" style="color:var(--muted);">Від дати</label>
+              <input type="date" value="${sheetCustomFrom}" onchange="setCatSheetCustomFrom(this.value)" class="cb-inp text-xs min-h-[36px]" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold mb-1" style="color:var(--muted);">До дати</label>
+              <input type="date" value="${sheetCustomTo}" onchange="setCatSheetCustomTo(this.value)" class="cb-inp text-xs min-h-[36px]" />
+            </div>
+          </div>
+        `;
+      }
+
+      const periodRecords = collectAllExpenseRecords(dateFilterFn).filter(r => r.catId === cat.id);
+
+      // Чіпси підпунктів для швидкого фільтрування в один дотик
+      const subChips = getTopExpenseSuggestionChips(periodRecords, 8);
+      document.getElementById('catDetailSubChipsMount').innerHTML = subChips.map(lbl => {
+        const isSel = sheetSearchQuery.toLowerCase() === lbl.toLowerCase();
+        return `
+          <button type="button" onclick="applyCatDetailSubChip('${lbl.replace(/'/g, "\\'")}')"
+                  class="rounded-full px-2.5 py-1 text-[11px] font-bold border cursor-pointer"
+                  style="${isSel ? `background:${catColor}28; border-color:${catColor}; color:${catColor};` : 'background:var(--surface-2); border-color:var(--border); color:var(--muted);'}">
+            ${lbl}
+          </button>
+        `;
+      }).join('');
+
+      const tokens = extractSearchTokens(sheetSearchQuery);
+      const filtered = tokens.length
+        ? periodRecords.filter(r => matchesExpenseQuery(r, tokens))
+        : periodRecords;
+
+      const totalSum = filtered.reduce((s, r) => s + r.amount, 0);
+      const totalPill = document.getElementById('catDetailTotalPill');
+      totalPill.textContent = `${Math.round(totalSum)} ${c}`;
+      totalPill.style.borderColor = catColor;
+      totalPill.style.color = catColor;
+      totalPill.style.background = `${catColor}18`;
+
+      document.getElementById('catDetailCountBadge').textContent = `${filtered.length} записів`;
+
+      // Зведена розбивка по підпунктах і примітках (Паливо, Запчастини, Заміна масла тощо)
+      const subMap = {};
+      filtered.forEach(rec => {
+        const lbl = normalizeSubGroupLabel(rec.sub, rec.note);
+        subMap[lbl] = (subMap[lbl] || 0) + rec.amount;
+      });
+      const subGroups = Object.entries(subMap)
+        .map(([label, sum]) => ({ label, sum }))
+        .sort((a, b) => b.sum - a.sum);
+
+      const subtotalsMount = document.getElementById('catDetailSubtotalsMount');
+      if (!subGroups.length) {
+        subtotalsMount.innerHTML = `<div class="text-xs" style="color:var(--muted);">За обраний період витрат у цій категорії немає.</div>`;
+      } else {
+        subtotalsMount.innerHTML = subGroups.map(sg => {
+          const share = totalSum > 0 ? Math.round((sg.sum / totalSum) * 100) : 0;
+          return `
+            <div onclick="applyCatDetailSubChip('${sg.label.split('—')[0].trim().replace(/'/g, "\\'")}')"
+                 class="flex items-center justify-between gap-2 py-2 border-b last:border-b-0 text-sm cursor-pointer"
+                 style="border-color:var(--border);">
+              <span class="font-extrabold truncate" style="color:${catColor};">• ${sg.label}</span>
+              <div class="shrink-0">
+                <strong style="color:${catColor};">${Math.round(sg.sum)} ${c}</strong>
+                <span class="text-xs ml-1" style="color:var(--muted);">(${share}%)</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Повний перелік усіх дій великим, читабельним шрифтом у кольорі категорії
+      const listMount = document.getElementById('catDetailListMount');
+      if (!filtered.length) {
+        listMount.innerHTML = `<div class="text-xs" style="color:var(--muted);">Записів за цим періодом або запитом не знайдено.</div>`;
+      } else {
+        listMount.innerHTML = filtered.map(rec => `
+          <div class="flex items-center justify-between gap-2.5 py-2.5 border-b last:border-b-0" style="border-color:var(--border);">
+            <div class="min-w-0 flex-1 break-words">
+              <div class="text-sm font-extrabold" style="color:${catColor};">
+                ${rec.sub}${rec.note ? ` — ${rec.note}` : ''}
+              </div>
+              <div class="text-xs mt-0.5 font-semibold" style="color:var(--muted);">
+                📅 ${formatDisplayDate(rec.date)}${rec.time ? ` • ${rec.time}` : ''}
+              </div>
+            </div>
+            <strong class="whitespace-nowrap shrink-0 text-sm font-black" style="color:${catColor};">−${Math.round(rec.amount)} ${c}</strong>
+          </div>
+        `).join('');
+      }
+    }
+
+    // ==================== НАЛАШТУВАННЯ ====================
     function openSettingsModal() {
       applyTheme(state.settings.theme);
       syncCurrencyUI();
@@ -3442,7 +4344,7 @@
       const m = calcPlannedIncomeMetrics();
       const freeColor = m.freeMonthlyAllowance >= 0 ? 'var(--green)' : 'var(--red)';
       document.getElementById('settingsMathSummary').innerHTML = `
-        <div class="flex justify-between"><span>Головний дохід (міс.):</span><strong>${m.primaryMonthly} ${c}</strong></div>
+        <div class="flex justify-between"><span>Основний дохід (міс.):</span><strong>${m.primaryMonthly} ${c}</strong></div>
         <div class="flex justify-between"><span>Додатковий дохід (міс.):</span><strong style="color:var(--blue);">+${m.extraMonthly} ${c}</strong></div>
         <div class="flex justify-between border-t pt-1 mt-1" style="border-color:var(--border);">
           <span>Разом заплановано (міс.):</span><strong style="color:var(--accent);">${m.totalMonthly} ${c}</strong>
@@ -3471,7 +4373,7 @@
       showQuickFeedback('Усі дані скинуто до початкових налаштувань.');
     }
 
-    // ==================== VOICE & TEXT COMMAND PARSER ====================
+    // ==================== ГОЛОСОВИЙ ТА ШВИДКИЙ ПАРСЕР ====================
     function startVoiceCommand() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       const btn = document.getElementById('quickMicBtn');
@@ -3659,7 +4561,7 @@
           recordIncomeEntry(selectedDate, 'main', val, note || 'Голосом');
           renderAll();
           document.getElementById('quickCmdInput').value = '';
-          showQuickFeedback(`Записано головний дохід: +${val} ${c}`);
+          showQuickFeedback(`Записано основний дохід: +${val} ${c}`);
           return;
         }
 
@@ -3746,6 +4648,7 @@
 
     function jumpToToday() {
       selectedDate = getISO(0);
+      anaRefDate = selectedDate;
       calCursor = new Date();
       renderAll();
     }
@@ -3776,7 +4679,10 @@
       if (name === 'forecasts') renderForecastsScreen();
       if (name === 'envelopes') renderEnvelopesScreen();
       if (name === 'calendar') renderCalendarScreen();
-      if (name === 'analytics') renderAnalyticsScreen();
+      if (name === 'analytics') {
+        anaRefDate = selectedDate;
+        renderAnalyticsScreen();
+      }
     }
 
     function renderAll() {
@@ -3788,6 +4694,7 @@
       if (document.getElementById('screen-envelopes').classList.contains('active')) renderEnvelopesScreen();
       if (document.getElementById('screen-calendar').classList.contains('active')) renderCalendarScreen();
       if (document.getElementById('screen-analytics').classList.contains('active')) renderAnalyticsScreen();
+      if (document.getElementById('categoryDetailOverlay').classList.contains('open')) renderCategoryDetailSheet();
     }
 
     window.onload = function () {
