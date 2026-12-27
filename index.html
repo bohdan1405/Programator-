@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0b1120" />
-  <title>CashBox v40</title>
+  <title>CashBox v41</title>
   <style>
     /* =====================================================================
        CASHBOX v40 — SINGLE-FILE PWA STYLES
@@ -414,6 +414,20 @@
     .sheet-handle { width: 36px; height: 4px; border-radius: 999px; background: var(--border); margin: 0 auto 10px; }
     .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; }
     .switch-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--purple); cursor: pointer; }
+
+    /* v41: Period bar & Tips Vault */
+    .big-action-val { font-size: 14px; font-weight: 900; letter-spacing: -0.01em; margin-top: 2px; }
+    .period-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 13px; padding: 7px 11px; margin-bottom: 10px;
+      font-size: 11px; font-weight: 800; color: var(--muted);
+    }
+    .tips-vault-card {
+      background: linear-gradient(155deg, var(--yellow-soft), var(--surface) 75%);
+      border: 1.5px solid rgba(251, 191, 36, 0.6);
+      border-radius: 16px; padding: 12px; margin-bottom: 11px;
+    }
   </style>
 </head>
 <body>
@@ -489,15 +503,23 @@
         </div>
       </div>
 
-      <!-- Two Large Interactive Buttons -->
+      <!-- Поточний період лічильників на кнопках Доходи / Витрати -->
+      <div class="period-bar">
+        <span>Період з: <strong id="homePeriodStartLbl" style="color:var(--text);">2026-12-01</strong></span>
+        <button type="button" class="chip" style="border-color:var(--yellow); color:var(--yellow);" onclick="openResetPeriodModal()">↻ Новий період</button>
+      </div>
+
+      <!-- Two Large Interactive Buttons with Period Totals -->
       <div class="home-actions-2">
         <button type="button" class="big-action-btn inc" onclick="switchScreen('income')">
           <span class="big-action-ico">💵</span>
           <span class="big-action-lbl" style="color:var(--green);" data-i18n="incomeBtn">Доходи</span>
+          <span id="homeIncPeriodVal" class="big-action-val" style="color:var(--green);">0 PLN</span>
         </button>
         <button type="button" class="big-action-btn exp" onclick="switchScreen('expenses')">
           <span class="big-action-ico">💸</span>
           <span class="big-action-lbl" style="color:var(--red);" data-i18n="expensesBtn">Витрати</span>
+          <span id="homeExpPeriodVal" class="big-action-val" style="color:var(--red);">0 PLN</span>
         </button>
       </div>
 
@@ -547,6 +569,20 @@
             <strong style="font-size:11.5px;" data-i18n="extraIncome">Додатковий дохід</strong>
             <strong id="incExtraVal" style="font-size:12px; color:var(--blue);">0 PLN</strong>
           </button>
+        </div>
+      </div>
+
+      <!-- Окрема скарбничка чайових (поза основним доходом і планом) -->
+      <div class="tips-vault-card">
+        <div class="flex-between">
+          <div>
+            <div class="label-xs" style="color:var(--yellow);">🪙 Накопичені чайові (окремо)</div>
+            <div id="tipsVaultVal" style="font-size:24px; font-weight:900; color:var(--yellow); margin-top:2px;">0 PLN</div>
+          </div>
+          <button type="button" class="btn-primary" style="width:auto; min-height:38px; padding:0 14px; background:var(--yellow); color:#1a1002;" onclick="openTakeTipsModal()">Забрав</button>
+        </div>
+        <div style="font-size:10.5px; color:var(--muted); margin-top:5px;">
+          Не входить у загальний дохід і план дня. В Аналітиці зберігається завжди.
         </div>
       </div>
 
@@ -1249,13 +1285,64 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL: ЗАБРАТИ ЧАЙОВІ (ЗАХИСТ ВІД ВИПАДКОВОГО НАТИСКАННЯ) ==================== -->
+  <div id="takeTipsModal" class="modal-bg" onclick="if(event.target===this) closeModal('takeTipsModal')">
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <div class="card-head">
+        <strong style="font-size:16px; color:var(--yellow);">🪙 Забрати чайові</strong>
+        <button class="icon-btn" onclick="closeModal('takeTipsModal')">×</button>
+      </div>
+      <div class="subcard" style="text-align:center; border-color:var(--yellow); margin-bottom:10px;">
+        <div style="font-size:12px; color:var(--muted);">Доступно до видачі:</div>
+        <div id="ttmAmtVal" style="font-size:26px; font-weight:900; color:var(--yellow); margin:4px 0;">0 PLN</div>
+      </div>
+      <div class="label-xs" style="margin-bottom:5px;">КУДИ ПЕРЕВЕСТИ (або просто обнулити):</div>
+      <div class="grid-3" style="margin-bottom:10px;">
+        <button type="button" id="ttmTarget-self" class="pill active-yellow" onclick="setTakeTipsTarget('self')">Відклав собі</button>
+        <button type="button" id="ttmTarget-cash" class="pill" onclick="setTakeTipsTarget('cash')">💵 Готівка</button>
+        <button type="button" id="ttmTarget-card" class="pill" onclick="setTakeTipsTarget('card')">💳 Карта</button>
+      </div>
+      <div class="subcard" style="margin-bottom:12px; border-color:rgba(251,191,36,0.4);">
+        <label class="switch-row">
+          <span style="font-size:12px; font-weight:800;">Підтверджую, що забрав чайові</span>
+          <input type="checkbox" id="ttmConfirmChk" onchange="document.getElementById('ttmSubmitBtn').disabled = !this.checked; document.getElementById('ttmSubmitBtn').style.opacity = this.checked ? '1' : '0.45';" />
+        </label>
+      </div>
+      <div class="grid-2">
+        <button type="button" class="btn-secondary" onclick="closeModal('takeTipsModal')">Скасувати</button>
+        <button type="button" id="ttmSubmitBtn" class="btn-primary" style="background:var(--yellow); color:#1a1002; opacity:0.45;" disabled onclick="confirmTakeTips()">Підтвердити й обнулити</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: НОВИЙ ПЕРІОД (ОБНУЛЕННЯ ДОХОДІВ / ВИТРАТ) ==================== -->
+  <div id="resetPeriodModal" class="modal-bg" onclick="if(event.target===this) closeModal('resetPeriodModal')">
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <div class="card-head">
+        <strong style="font-size:16px;">↻ Новий період (Доходи / Витрати)</strong>
+        <button class="icon-btn" onclick="closeModal('resetPeriodModal')">×</button>
+      </div>
+      <div style="font-size:12px; color:var(--muted); margin-bottom:10px;">
+        Історія та Аналітика <strong>не видаляються</strong>. Змінюється лише дата, з якої рахуються суми на кнопках «Доходи» і «Витрати» на Головній.
+      </div>
+      <div class="label-xs" style="margin-bottom:4px;">Дата початку нового періоду:</div>
+      <input type="date" id="rpmDateInp" class="inp" style="margin-bottom:10px;" />
+      <div class="grid-2">
+        <button type="button" class="btn-secondary" onclick="closeModal('resetPeriodModal')">Скасувати</button>
+        <button type="button" class="btn-primary" onclick="confirmResetPeriod()">Почати з цієї дати</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     /* =====================================================================
        CASHBOX v40 — "ПАСПОРТ ЦИФР" + AI-ЗВІТ SNAPSHOT + v39 FULL PARITY
        ===================================================================== */
-    const STORAGE_KEY = 'cashbox_v40_data';
+    const STORAGE_KEY = 'cashbox_v41_data';
     const COMPAT_KEYS = [
-      'cashbox_v39_data','cashbox_v38_data','cashbox_v37_data','cashbox_v36_data',
+      'cashbox_v40_data','cashbox_v39_data','cashbox_v38_data','cashbox_v37_data','cashbox_v36_data',
       'cashbox_v35_data','cashbox_v34_data','cashbox_v33_data','cashbox_v32_data',
       'cashbox_v31_data','cashbox_v30_data','cashbox_v29_data','cashbox_v28_data',
       'cashbox_v27_data','cashbox_v26_data'
@@ -2220,6 +2307,141 @@
       if(currentScreen==='plan')renderPlan();
       if(currentScreen==='analytics')renderAnalytics();
     }
+
+
+    // ==================== v41: ОКРЕМІ ЧАЙОВІ + ПЕРІОД НА ГОЛОВНІЙ ====================
+    let takeTipsTarget = 'self';
+
+    function ensureV41State() {
+      if (typeof state.tipsVault !== 'number') state.tipsVault = 0;
+      if (!state.periodStart) state.periodStart = getISO(0).slice(0, 8) + '01';
+      if (!('lastTipsTake' in state)) state.lastTipsTake = null;
+    }
+
+    function openResetPeriodModal() {
+      ensureV41State();
+      document.getElementById('rpmDateInp').value = getISO(0);
+      document.getElementById('resetPeriodModal').classList.add('open');
+    }
+
+    function confirmResetPeriod() {
+      const val = document.getElementById('rpmDateInp').value;
+      if (!val) return;
+      state.periodStart = val;
+      saveState();
+      closeModal('resetPeriodModal');
+      renderAll();
+      showToastBanner(`Новий період розпочато з ${fmtDate(val)}.`, 'ok');
+    }
+
+    function setTakeTipsTarget(t) {
+      takeTipsTarget = t;
+      ['self', 'cash', 'card'].forEach(k => {
+        document.getElementById('ttmTarget-' + k)?.classList.toggle('active-yellow', k === t);
+      });
+    }
+
+    function openTakeTipsModal() {
+      ensureV41State();
+      const amt = Math.max(0, parseFloat(state.tipsVault) || 0);
+      if (amt <= 0) {
+        showToastBanner('Немає накопичених чайових.', 'err');
+        return;
+      }
+      document.getElementById('ttmAmtVal').textContent = `${fmtMoney(amt)} ${curr()}`;
+      document.getElementById('ttmConfirmChk').checked = false;
+      const btn = document.getElementById('ttmSubmitBtn');
+      btn.disabled = true; btn.style.opacity = '0.45';
+      setTakeTipsTarget('self');
+      document.getElementById('takeTipsModal').classList.add('open');
+    }
+
+    function confirmTakeTips() {
+      ensureV41State();
+      const amt = Math.max(0, parseFloat(state.tipsVault) || 0);
+      if (amt <= 0) return;
+      state.tipsVault = 0;
+      if (takeTipsTarget === 'cash' || takeTipsTarget === 'card') {
+        state.wallets[takeTipsTarget] = Math.round(((parseFloat(state.wallets[takeTipsTarget]) || 0) + amt) * 100) / 100;
+      }
+      const logId = 'tips_take_' + Date.now();
+      const targetLbl = takeTipsTarget === 'cash' ? 'в Готівку' : (takeTipsTarget === 'card' ? 'на Карту' : 'відкладено собі');
+      state.logs.unshift({
+        id: logId, date: getISO(0), type: 'transfer', kind: 'tips_take',
+        acc: takeTipsTarget === 'self' ? 'cash' : takeTipsTarget,
+        catId: '', sub: '', amount: amt, note: `Чайові забрано (${targetLbl})`
+      });
+      state.lastTipsTake = { amount: amt, target: takeTipsTarget, logId };
+      saveState();
+      closeModal('takeTipsModal');
+      renderAll();
+      showToastBanner(`Чайові ${fmtMoney(amt)} ${curr()} забрано (${targetLbl}).`, 'ok');
+    }
+
+    const _origSubmitIncomeAdd = submitIncomeAdd;
+    submitIncomeAdd = function () {
+      ensureV41State();
+      if (activeIncKind !== 'tips') return _origSubmitIncomeAdd();
+      const amt = parseFloat(document.getElementById('iamAmtInp').value);
+      if (!amt || amt <= 0) return;
+      const note = document.getElementById('iamNoteInp').value.trim() || 'Чайові';
+      state.tipsVault = Math.round(((parseFloat(state.tipsVault) || 0) + amt) * 100) / 100;
+      state.logs.unshift({
+        id: 'l_' + Date.now(), date: selectedDate, type: 'income', kind: 'tips',
+        acc: incAcc, catId: '', sub: '', amount: amt, note
+      });
+      saveState(); closeModal('incomeAddModal'); renderAll();
+    };
+
+    const _origDeleteLog = deleteLog;
+    deleteLog = function (id) {
+      ensureV41State();
+      const l = state.logs.find(x => x.id === id);
+      if (l && l.type === 'income' && l.kind === 'tips') {
+        state.tipsVault = Math.max(0, Math.round(((parseFloat(state.tipsVault) || 0) - l.amount) * 100) / 100);
+        state.logs = state.logs.filter(x => x.id !== id);
+        saveState(); renderAll();
+        if (document.getElementById('daySheetOverlay').classList.contains('open')) renderDaySheet();
+        return;
+      }
+      _origDeleteLog(id);
+    };
+
+    const _origRenderHome = renderHome;
+    renderHome = function () {
+      ensureV41State();
+      _origRenderHome();
+      const c = curr();
+      const ps = state.periodStart;
+      const lblEl = document.getElementById('homePeriodStartLbl');
+      if (lblEl) lblEl.textContent = fmtDate(ps);
+      const periodInc = state.logs
+        .filter(l => l.date >= ps && l.type === 'income' && l.kind !== 'tips')
+        .reduce((s, l) => s + (parseFloat(l.amount) || 0), 0);
+      const periodExp = state.logs
+        .filter(l => l.date >= ps && l.type === 'expense')
+        .reduce((s, l) => s + (parseFloat(l.amount) || 0), 0);
+      const incEl = document.getElementById('homeIncPeriodVal');
+      const expEl = document.getElementById('homeExpPeriodVal');
+      if (incEl) incEl.textContent = `+${fmtMoney(periodInc)} ${c}`;
+      if (expEl) expEl.textContent = `−${fmtMoney(periodExp)} ${c}`;
+    };
+
+    const _origRenderIncome = renderIncome;
+    renderIncome = function () {
+      ensureV41State();
+      _origRenderIncome();
+      const c = curr();
+      const tv = document.getElementById('tipsVaultVal');
+      if (tv) tv.textContent = `${fmtMoney(state.tipsVault)} ${c}`;
+      const dayLogs = state.logs.filter(l => l.date === selectedDate && l.type === 'income');
+      const m = dayLogs.filter(l => l.kind === 'main').reduce((s, l) => s + l.amount, 0);
+      const t = dayLogs.filter(l => l.kind === 'tips').reduce((s, l) => s + l.amount, 0);
+      const e = dayLogs.filter(l => l.kind === 'extra').reduce((s, l) => s + l.amount, 0);
+      document.getElementById('incDayTotalBig').textContent = `${fmtMoney(m + e)} ${c}`;
+      document.getElementById('incDayBreakdown').textContent =
+        `Основний: ${fmtMoney(m)} ${c} • Додатковий: ${fmtMoney(e)} ${c} (чайові окремо: ${fmtMoney(t)} ${c})`;
+    };
 
     window.onload = () => {
       initSwipeNavigation();
